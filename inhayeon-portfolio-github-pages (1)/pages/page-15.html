@@ -1,0 +1,63 @@
+<!doctype html>
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>11/18 | 인하연 포트폴리오</title><meta content="1. 문제인식 및 제작동기 최근 휴머노이드 로봇이 사람과 비슷한 형태로 발전하면서 로봇의 손이 물체를 얼마나 정확하게 잡고 조작할 수 있는지가 중요한 문제로 떠오르고 있다. 최근 공개되는 로봇 손은 여러 개의 손가락과 관절을 이용하여 작은 부품이나 공구를 다루는 등 사람의 손동" name="description"/>
+<link href="../assets/site.css" rel="stylesheet"/></head><body>
+<div class="topbar"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;height:100%"><a class="brand" href="../index.html">IN<span>·</span>HAYEON</a><nav class="nav"><a href="../index.html#projects">프로젝트</a><a href="../index.html#archive">전체 기록</a></nav></div></div>
+<main class="wrap"><header class="page-hero"><div class="crumb"><a href="../index.html">포트폴리오</a> / 기록 아카이브</div><h1>11/18</h1><p>1. 문제인식 및 제작동기 최근 휴머노이드 로봇이 사람과 비슷한 형태로 발전하면서 로봇의 손이 물체를 얼마나 정확하게 잡고 조작할 수 있는지가 중요한 문제로 떠오르고 있다. 최근 공개되는 로봇 손은 여러 개의 손가락과 관절을 이용하여 작은 부품이나 공구를 다루는 등 사람의 손동작에 가까운 정밀한 움직임을…</p></header>
+<article class="content-shell"><a class="backlink" href="../index.html">← 포트폴리오 홈으로</a><div class="page-body"><h1 class="" dir="auto" id="41e84122-f55a-80d5-8d35-ec5f1c189c6a">1. 문제인식 및 제작동기</h1><p class="" dir="auto" id="41e84122-f55a-804b-9761-f2d915eb0b0a">최근 휴머노이드 로봇이 사람과 비슷한 형태로 발전하면서 로봇의 손이 물체를 얼마나 정확하게 잡고 조작할 수 있는지가 중요한 문제로 떠오르고 있다. 최근 공개되는 로봇 손은 여러 개의 손가락과 관절을 이용하여 작은 부품이나 공구를 다루는 등 사람의 손동작에 가까운 정밀한 움직임을 구현하고 있다. 또한 로봇 손의 정밀한 조작 능력을 객관적으로 평가하기 위한 연구도 이루어지고 있어, 로봇의 이동뿐만 아니라 손끝의 움직임과 정밀한 제어가 중요한 기술이라는 것을 알게 되었다.</p><p class="" dir="auto" id="41e84122-f55a-8083-a6e0-f044977740f0">이러한 이슈를 조사하면서 사람의 손가락 움직임을 로봇 손으로 전달하면 실제로 어느 정도까지 정밀하게 구현할 수 있는지 궁금해졌다. 특히 손가락마다 움직임이 다르기 때문에 하나의 모터로 전체 손을 움직이는 방식보다 각각의 손가락 움직임을 따로 측정하고 제어하는 방식이 필요하다고 생각했다.</p><p class="" dir="auto" id="41e84122-f55a-808e-b3f3-e29487891c7c">따라서 손가락이 구부러지는 정도를 측정할 수 있는 휨 센서를 각각의 손가락에 연결하고, 센서값에 따라 서보모터가 움직이는 5개 손가락 로봇 손을 제작하고자 했다. 이를 통해 센서의 입력을 전기적 신호로 변환하고, 이를 다시 모터의 기계적 움직임으로 출력하는 과정을 직접 구현하는 것을 목표로 했다.</p><h1 class="" dir="auto" id="41e84122-f55a-8027-9dec-f8b24efe1809">2. 아이디어 탐색 및 선정 과정</h1><p class="" dir="auto" id="41e84122-f55a-80e2-b003-d5a8fcd8b764">처음에는 손가락의 움직임을 버튼이나 단순한 스위치로 감지하는 방법을 생각할 수 있었지만, 이러한 방식은 손가락이 구부러졌는지 여부만 확인할 수 있고 구부러진 정도를 연속적으로 측정하기 어렵다는 한계가 있었다.</p><p class="" dir="auto" id="41e84122-f55a-80fe-9801-cb44c9c7d293">이에 선생님께서 제공해 주신 자료를 참고하여 휨 센서의 원리와 아두이노를 이용한 센서값 측정 방법을 자율적으로 학습했다. 휨 센서를 손가락에 부착하면 손가락이 구부러지는 정도에 따라 센서의 저항값이 변화하고, 이를 아두이노에서 아날로그 값으로 읽을 수 있다는 점을 활용했다.</p><p class="" dir="auto" id="41e84122-f55a-807e-9cfa-ef867a4b36ba">이후 하나의 센서와 하나의 서보모터를 연결하는 방식에서 시작하여 이를 손가락 5개로 확대하는 방향으로 아이디어를 발전시켰다. 최종적으로 엄지, 검지, 중지, 약지, 소지에 각각 휨 센서를 배치하고 각 센서가 대응하는 서보모터를 제어하도록 구성했다.</p><p class="" dir="auto" id="41e84122-f55a-8068-ac07-f0d72b047f94">단순히 로봇 손의 외형을 만드는 것보다 실제 사람 손의 움직임을 입력으로 사용하여 로봇 손이 따라 움직이도록 하는 것이 더 의미 있다고 판단하여 현재의 시스템을 선정했다.</p><h1 class="" dir="auto" id="41e84122-f55a-80df-9d7e-d83637ee7fdb">3. 구성한 시스템의 회로도</h1><p class="" dir="auto" id="41e84122-f55a-8077-8fcf-df597dc31282">첨부한 틴커캐드 회로도에서는 아두이노 우노를 중심으로 5개의 휨 센서와 5개의 서보모터를 연결하였다. 휨 센서는 각각 A0~A4에 연결되어 있고, 서보모터는 D3, D5, D6, D10, D11을 사용하도록 구성하였다. 회로도에서도 각 서보모터의 전원과 신호, 접지 연결을 확인할 수 있다.</p><figure class="image" data-notion-image="1000001374.png" dir="ltr" id="41e84122-f55a-80d2-9001-c9a476ea6890"><a href="../assets/1000001374.webp" rel="noopener noreferrer" target="_blank"><img loading="lazy" src="../assets/1000001374.webp" style="width:703.99267578125px"/></a></figure><p class="" dir="auto" id="41e84122-f55a-8060-afac-c8f7a3c11d10">또한 휨 센서의 저항 변화에 따른 전압 변화를 측정하기 위해 10kΩ 저항을 함께 사용하였다. 회로도에서는 A0~A4와 연결된 센서 회로 및 10kΩ 저항을 확인할 수 있다.</p><p class="" dir="auto" id="41e84122-f55a-8025-8800-ee7e15cf976d">각 부품의 역할은 다음과 같다.</p><ul class="bulleted-list" dir="auto" id="41e84122-f55a-806f-8420-f30eea50065a"><li style="list-style-type:disc"><strong>아두이노 우노:</strong> 휨 센서의 값을 읽고 서보모터의 움직임을 제어한다.</li></ul><ul class="bulleted-list" dir="auto" id="41e84122-f55a-8061-b581-e4fc25c396db"><li style="list-style-type:disc"><strong>휨 센서 5개:</strong> 엄지부터 소지까지 각각의 손가락이 구부러지는 정도를 측정한다.</li></ul><ul class="bulleted-list" dir="auto" id="41e84122-f55a-8043-bac2-cf6cd42f9ce7"><li style="list-style-type:disc"><strong>10kΩ 저항:</strong> 휨 센서와 함께 전압 분배 회로를 구성하여 센서의 저항 변화를 전압 변화로 측정할 수 있도록 한다.</li></ul><ul class="bulleted-list" dir="auto" id="41e84122-f55a-8051-a00f-f223c39ae856"><li style="list-style-type:disc"><strong>서보모터 5개:</strong> 각각의 휨 센서에 대응하여 로봇 손가락을 움직인다.</li></ul><ul class="bulleted-list" dir="auto" id="41e84122-f55a-802f-b1fe-f55c47024ae6"><li style="list-style-type:disc"><strong>브레드보드:</strong> 센서와 모터, 아두이노 사이의 전기적 연결을 구성한다.</li></ul><p class="" dir="auto" id="41e84122-f55a-80b9-9f17-f78cc678a8e3">휨 센서를 선택한 이유는 손가락의 움직임을 단순히 움직임의 유무로 판단하는 것이 아니라 <strong>구부러지는 정도를 값으로 측정할 수 있기 때문</strong>이다. 서보모터는 입력된 제어 신호에 따라 특정 각도로 회전시킬 수 있어 센서값을 손가락의 움직임으로 변환하는 데 적합하다고 판단했다.</p><figure dir="ltr" id="41e84122-f55a-800f-8d1e-f4b2e82d732a"><a class="bookmark source" href="https://www.tinkercad.com/things/6k7fZwreWDo-daring-jaban-crift/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard" rel="noopener noreferrer" target="_blank"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title"></div></div><div class="bookmark-href">https://www.tinkercad.com/things/6k7fZwreWDo-daring-jaban-crift/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard</div></div></a></figure><h1 class="" dir="auto" id="41e84122-f55a-80ed-b2ff-c8f0bbbd4094">4. 구성한 시스템의 코드</h1><p class="" dir="auto" id="41e84122-f55a-80d1-85ea-f2b925012bed">이번 프로젝트에서는 아두이노의 A0~A4에 연결된 휨 센서의 값을 읽고, 그 값을 서보모터의 회전각으로 변환하도록 코드를 구성하였다.</p><script crossorigin="anonymous" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" referrerpolicy="no-referrer" rel="stylesheet"><pre class="code code-wrap" id="41e84122-f55a-80e3-b573-d864c54aaef2"><code style="white-space:pre-wrap;word-break:break-all">#include &lt;Servo.h&gt;
+
+// 각 손가락을 움직이는 서보모터 객체 생성
+Servo thumb;
+Servo index;
+Servo middle;
+Servo ring;
+Servo pinky;
+
+// 초기 설정
+void setup()
+{
+  // 각 서보모터를 연결한 핀 설정
+  thumb.attach(3);
+  index.attach(5);
+  middle.attach(6);
+  ring.attach(10);
+  pinky.attach(11);
+
+  // 시리얼 통신 시작
+  Serial.begin(9600);
+}
+
+// 반복 실행
+void loop()
+{
+  // 각 손가락 센서의 아날로그 값 읽기
+  int thumbS=analogRead(A0);
+  int indexS=analogRead(A1);
+  int middleS=analogRead(A2);
+  int ringS=analogRead(A3);
+  int pinkyS=analogRead(A4);
+
+  // 엄지손가락 센서값 출력
+  Serial.println(thumbS);
+
+  // 센서값을 서보모터 각도인 0~180도로 변환
+  thumbS=map(thumbS,59,256,0,180);
+  indexS=map(indexS,59,256,0,180);
+  middleS=map(middleS,59,256,0,180);
+  ringS=map(ringS,59,256,0,180);
+  pinkyS=map(pinkyS,59,256,0,180);
+
+  // 변환한 값에 따라 각 서보모터 움직이기
+  thumb.write(thumbS);
+  index.write(indexS);
+  middle.write(middleS);
+  ring.write(ringS);
+  pinky.write(pinkyS);
+
+  // 10초 대기
+  delay(10);
+}</code></pre><p class="" dir="auto" id="41e84122-f55a-80c4-b411-c4efb99f3022">코드는 먼저 <code>Servo.h</code>를 불러와 5개의 서보모터를 제어할 수 있도록 하였다. <code>setup()</code>에서는 각 서보모터를 D3, D5, D6, D10, D11에 연결하고 시리얼 통신을 설정하였다.</p><p class="" dir="auto" id="41e84122-f55a-8048-b0ec-dda6b4b621b2"><code>loop()</code>에서는 A0~A4의 휨 센서값을 각각 읽는다. 이후 <code>map()</code> 함수를 사용하여 센서값의 측정 범위인 59~256을 서보모터의 0~180° 범위로 변환하였다.</p><p class="" dir="auto" id="41e84122-f55a-80e9-8664-d0084a88c773">예를 들어 엄지의 센서값을 <code>thumbS</code>에 저장한 후</p><pre class="code code-wrap" id="41e84122-f55a-809d-a8a9-fb006e280c2d"><code style="white-space:pre-wrap;word-break:break-all">thumbS=map(thumbS,59,256,0,180);</code></pre><p class="" dir="auto" id="41e84122-f55a-8049-a1b5-dd9313aa787a">을 통해 센서값을 서보모터가 사용할 수 있는 각도로 변환한다. 같은 방식으로 5개의 손가락을 각각 변환한 뒤 <code>write()</code> 함수를 통해 대응하는 서보모터에 전달한다.</p><p class="" dir="auto" id="41e84122-f55a-8043-a1c7-c9dabfcdef33">처음 제작할 때에는 서보모터가 휨 센서의 움직임에 제대로 반응하지 않는 문제가 발생하였다. 따라서 센서값이 실제로 아두이노에 들어오는지 시리얼 모니터를 통해 확인하고, 회로 연결 상태를 다시 점검한 뒤 시스템을 재제작하였다. 그 결과 휨 센서의 값이 변화할 때 서보모터도 함께 움직이도록 구현할 수 있었다.</p><h1 class="" dir="auto" id="41e84122-f55a-8001-a9c7-f328b7d2f00b">5. 수학, 공학, 과학적 원리 및 기능 분석</h1><h2 class="" dir="auto" id="41e84122-f55a-80b9-a901-d03a5cd15f85">과학적 원리</h2><p class="" dir="auto" id="41e84122-f55a-8010-8e4b-ed239004b711">휨 센서는 구부러지는 정도에 따라 전기적 저항이 변하는 성질을 이용한다. 센서와 10kΩ 저항을 연결하면 전압 분배가 이루어지고, 손가락을 구부릴 때 발생하는 센서의 저항 변화가 전압 변화로 나타난다. 아두이노는 이 변화를 아날로그 입력을 통해 수치로 읽는다.</p><p class="" dir="auto" id="41e84122-f55a-8016-ac83-d18b32a56834">따라서 전체적인 과정은</p><p class="" dir="auto" id="41e84122-f55a-80a1-b34c-e6c94cfbfc65"><strong>손가락을 구부림 → 휨 센서의 저항 변화 → 전압 변화 → 아두이노의 센서값 변화</strong></p><p class="" dir="auto" id="41e84122-f55a-80d3-a7d9-f683a1d29bb6">로 이루어진다.</p><p class="" dir="auto" id="41e84122-f55a-80fd-877b-fd93ca8f96a4">실제 회로에서도 휨 센서와 10kΩ 저항을 연결하고 A0~A4를 통해 각각의 센서값을 입력받도록 구성하였다.</p><h2 class="" dir="auto" id="41e84122-f55a-807c-b235-c0d354b0e5ed">공학적 원리</h2><p class="" dir="auto" id="41e84122-f55a-80e1-a13c-f4eb6e438289">이 시스템은 센서의 입력을 받아 제어하고 모터의 움직임으로 출력하는 구조이다.</p><p class="" dir="auto" id="41e84122-f55a-8083-92ad-ea4eb0070bfa"><strong>입력 → 처리 → 출력</strong></p><p class="" dir="auto" id="41e84122-f55a-80e2-af06-efcda088ee5e">의 과정으로 생각할 수 있다.</p><p class="" dir="auto" id="41e84122-f55a-804e-b6b8-c7ec301a3ab9">손가락의 움직임을 휨 센서가 측정하면 아두이노가 그 값을 읽고 <code>map()</code>을 이용하여 회전각으로 변환한다. 이후 변환된 값을 서보모터에 전달하여 로봇 손가락이 움직인다.</p><p class="" dir="auto" id="41e84122-f55a-805c-b313-c628ed9b6341">특히 5개의 손가락을 각각 독립적으로 측정하고 제어하도록 설계하여 엄지, 검지, 중지, 약지, 소지가 서로 다른 움직임을 할 수 있도록 구성하였다.</p><h2 class="" dir="auto" id="41e84122-f55a-8059-94c5-c86dd2c89d69">수학적 원리</h2><p class="" dir="auto" id="41e84122-f55a-80ca-a45d-cabe57605a6d">코드의 <code>map()</code> 함수에는 센서값을 다른 범위의 값으로 변환하는 수학적 원리가 사용되었다.</p><p class="" dir="auto" id="41e84122-f55a-80f4-b360-d4c39fbab489">센서값 59~256을 서보모터의 0~180°로 변환하는 것은 두 범위 사이의 선형적인 대응 관계를 만드는 것이다.</p><p class="" dir="auto" id="41e84122-f55a-805d-945c-dec3ed6e9a48">이를 식으로 나타내면 다음과 같이 생각할 수 있다.</p><p class="" dir="auto" id="41e84122-f55a-807d-a237-f291b2be4678"><strong>서보 각도 = (센서값 - 59) × 180 / (256 - 59)</strong></p><p class="" dir="auto" id="41e84122-f55a-80fe-af88-ea396a89339e">따라서 센서값이 증가하면 서보모터의 회전각도 증가하도록 설정하였다.</p><p class="" dir="auto" id="41e84122-f55a-8035-8aed-eec0d8a07617">이러한 범위 변환을 통해 휨 센서에서 측정된 전기적 신호를 실제 로봇 손가락의 회전 운동으로 연결할 수 있었다.</p><h1 class="" dir="auto" id="41e84122-f55a-808f-a657-f50e65b3b12a">6. 본 프로젝트를 진행하며 느낀 점 및 깨달은 점</h1><p class="" dir="auto" id="41e84122-f55a-80a6-b3a1-e1cb41030136">이번 프로젝트에서 가장 기억에 남았던 부분은 처음부터 시스템이 정상적으로 작동하지 않았다는 점이다. 처음 제작했을 때 서보모터가 휨 센서의 움직임에 제대로 반응하지 않는 문제가 발생하였다. 단순히 코드의 문제라고 생각했지만 회로 연결과 센서값 입력도 함께 확인해야 한다는 것을 알게 되었다.</p><p class="" dir="auto" id="41e84122-f55a-8083-a5f9-db8f9bb281d9">문제를 해결하기 위해 센서값이 실제로 아두이노에 들어오는지 시리얼 모니터를 통해 확인하고, 회로 연결 상태를 다시 점검한 뒤 시스템을 재제작하였다. 그 결과 휨 센서의 값이 변화할 때 서보모터도 함께 움직이도록 구현할 수 있었다.</p><p class="" dir="auto" id="41e84122-f55a-801a-b5b9-c1a59fec870d">이 과정을 통해 <strong>문제를 발견하고 자율적으로 해결하며 스스로 성장할 수 있었다.</strong> 또한 선생님께서 주신 자료를 바탕으로 부족한 부분을 스스로 찾아 학습하면서 하나의 센서와 모터를 연결하는 것에서 5개의 손가락을 모두 구현하는 단계까지 발전시킬 수 있었다.</p><h1 class="" dir="auto" id="41e84122-f55a-808a-b1db-fedca6829e53">7. 추후 개선하고 싶은 점</h1><p class="" dir="auto" id="41e84122-f55a-80c9-8df3-f5b46dc4a387">현재의 로봇 손은 휨 센서값을 0~180°의 서보모터 각도로 단순하게 변환하는 방식이기 때문에 사람 손가락의 움직임과 로봇 손가락의 움직임이 완전히 일치하지 않을 수 있다.</p><p class="" dir="auto" id="41e84122-f55a-8068-9f1d-c1b3d058b1ed">앞으로는 손가락마다 휨 센서의 최소값과 최대값을 직접 측정하여 각각 다른 범위를 적용하고, 센서값의 작은 변화로 서보모터가 불필요하게 흔들리는 문제도 개선하고 싶다.</p><p class="" dir="auto" id="41e84122-f55a-80d7-a9d7-ccacaaf5eb4c">또한 현재는 손가락 하나당 서보모터 하나를 사용하기 때문에 사람 손의 여러 관절 움직임을 완전히 구현하기에는 한계가 있다. 추후에는 손가락 관절을 더 세분화하고, 센서의 측정 정밀도와 모터의 제어 정밀도를 높여 <strong>사람이 작은 물체를 집거나 조작하는 것과 같이 더 정밀한 손동작을 구현하는 방향</strong>으로 발전시키고 싶다.</p></link></div></article></main>
+<footer class="footer"><div class="wrap">IN·HAYEON — Digital Portfolio</div></footer>
+<div aria-modal="true" class="lightbox" id="lightbox" role="dialog"><button aria-label="닫기" id="lbClose">×</button><img alt="확대 이미지" id="lbImg"/></div>
+<script src="../assets/site.js"></script></body></html>

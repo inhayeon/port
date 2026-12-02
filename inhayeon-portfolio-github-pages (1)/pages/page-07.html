@@ -1,0 +1,4633 @@
+<!doctype html>
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>9/9수업 | 인하연 포트폴리오</title><meta content="7차시 학습 8차시 학습 9차시 학습 급식 정보 제공, 서버(sever) ↔ 내 앱 데이터 셋 - 데이터를 모아 정리한 것 파싱: 문자열이나 데이터를 컴퓨터가 이해하고 사용할 수 있는 형태로 분석해서 나누는 것임. 급식 코드 ```html &lt;!DOCTYPE html&gt; &lt;html" name="description"/>
+<link href="../assets/site.css" rel="stylesheet"/></head><body>
+<div class="topbar"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;height:100%"><a class="brand" href="../index.html">IN<span>·</span>HAYEON</a><nav class="nav"><a href="../index.html#projects">프로젝트</a><a href="../index.html#archive">전체 기록</a></nav></div></div>
+<main class="wrap"><header class="page-hero"><div class="crumb"><a href="../index.html">포트폴리오</a> / 기록 아카이브</div><h1>9/9수업</h1><p>7차시 학습 8차시 학습 9차시 학습 급식 정보 제공, 서버(sever) ↔ 내 앱 데이터 셋 - 데이터를 모아 정리한 것 파싱: 문자열이나 데이터를 컴퓨터가 이해하고 사용할 수 있는 형태로 분석해서 나누는 것임. 급식 코드 ```html &lt;!DOCTYPE html&gt; &lt;html lang="ko"&gt; &lt;he…</p></header>
+<article class="content-shell"><a class="backlink" href="../index.html">← 포트폴리오 홈으로</a><div class="page-body"><figure class="link-to-page" id="3d684122-f55a-80fb-9a62-f728984b062b"><a href="../pages/page-19.html">7차시 학습</a></figure><figure class="link-to-page" id="3fe84122-f55a-803d-9050-dca67e79ef83"><a href="../pages/page-20.html">8차시 학습</a></figure><figure class="link-to-page" id="3fe84122-f55a-8083-a212-f204283267c4"><a href="../pages/page-21.html">9차시 학습</a></figure><p class="" dir="auto" id="3d684122-f55a-8038-9a68-c08d50181fed">급식 정보 제공, 서버(sever) ↔ 내 앱</p><p class="" dir="auto" id="3d684122-f55a-8022-be37-d20f7b7358ff">데이터 셋 - 데이터를 모아 정리한 것</p><p class="" dir="auto" id="3d684122-f55a-802e-9cb6-d518c3bed9ec">파싱: 문자열이나 데이터를 컴퓨터가 이해하고 사용할 수 있는 형태로 분석해서 나누는 것임.<br/></p><details class="toggle" dir="auto" id="3d684122-f55a-807a-bb21-d2499b506698" open=""><summary>급식 코드<br/></summary><div class="indented"><script crossorigin="anonymous" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" referrerpolicy="no-referrer" rel="stylesheet"><pre class="code code-wrap" data-notion-code-syntax="html" id="3d684122-f55a-8043-b132-c2940c359e2b"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">```html
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+    &lt;title&gt;송호고등학교 급식&lt;/title&gt;
+
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #7c3aed;
+            --bg: #f5f7ff;
+            --card: rgba(255, 255, 255, 0.9);
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family:
+                "Pretendard",
+                "Noto Sans KR",
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            color: var(--text);
+
+            background:
+                radial-gradient(circle at top left,
+                    rgba(99, 102, 241, 0.18),
+                    transparent 35%),
+                radial-gradient(circle at bottom right,
+                    rgba(124, 58, 237, 0.15),
+                    transparent 35%),
+                var(--bg);
+        }
+
+        .container {
+            width: min(1100px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        /* ------------------------------
+           Header
+        ------------------------------ */
+
+        header {
+            padding: 50px 0 30px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+
+            padding: 42px;
+
+            border-radius: 28px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 25px 60px rgba(79, 70, 229, 0.25);
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero::before {
+            top: -80px;
+            right: 80px;
+        }
+
+        .hero::after {
+            bottom: -100px;
+            right: -30px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .school-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 8px 14px;
+
+            border-radius: 999px;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            margin: 18px 0 10px;
+
+            font-size: clamp(30px, 5vw, 52px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            margin: 0;
+
+            color: rgba(255, 255, 255, 0.85);
+
+            font-size: 16px;
+        }
+
+        /* ------------------------------
+           Search
+        ------------------------------ */
+
+        .search-card {
+            margin-top: -5px;
+            margin-bottom: 28px;
+
+            padding: 24px;
+
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 22px;
+
+            background: var(--card);
+
+            box-shadow:
+                0 15px 40px rgba(31, 41, 55, 0.08);
+
+            backdrop-filter: blur(16px);
+        }
+
+        .search-title {
+            margin-bottom: 15px;
+
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .date-input {
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 14px 16px;
+
+            border: 2px solid var(--border);
+            border-radius: 13px;
+
+            outline: none;
+
+            background: white;
+
+            font-size: 16px;
+
+            transition: 0.2s;
+        }
+
+        .date-input:focus {
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .search-button {
+            border: none;
+            border-radius: 13px;
+
+            padding: 0 25px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            font-size: 16px;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .search-button:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(79, 70, 229, 0.25);
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 8px;
+
+            margin-top: 13px;
+        }
+
+        .quick-button {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            padding: 8px 13px;
+
+            color: var(--text);
+            background: white;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .quick-button:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* ------------------------------
+           Status
+        ------------------------------ */
+
+        .status {
+            display: none;
+
+            margin-bottom: 20px;
+            padding: 14px 17px;
+
+            border-radius: 14px;
+
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status.loading {
+            display: block;
+
+            color: #4338ca;
+            background: #eef2ff;
+        }
+
+        .status.error {
+            display: block;
+
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        .status.success {
+            display: block;
+
+            color: #047857;
+            background: #ecfdf5;
+        }
+
+        /* ------------------------------
+           Date title
+        ------------------------------ */
+
+        .date-title {
+            margin: 30px 0 20px;
+        }
+
+        .date-title .small {
+            margin-bottom: 5px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .date-title h2 {
+            margin: 0;
+
+            font-size: 30px;
+            letter-spacing: -1px;
+        }
+
+        /* ------------------------------
+           Meal cards
+        ------------------------------ */
+
+        #mealContainer {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 20px;
+
+            padding-bottom: 50px;
+        }
+
+        .meal-card {
+            position: relative;
+            overflow: hidden;
+
+            padding: 25px;
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            background: white;
+
+            box-shadow:
+                0 12px 30px rgba(31, 41, 55, 0.07);
+
+            transition: 0.25s;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 20px 40px rgba(31, 41, 55, 0.11);
+        }
+
+        .meal-card::before {
+            content: "";
+
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: 5px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+        }
+
+        .meal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .meal-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 8px 12px;
+
+            border-radius: 999px;
+
+            color: var(--primary);
+
+            background: #eef2ff;
+
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .meal-time {
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        .menu-list {
+            margin: 0;
+            padding: 0;
+
+            list-style: none;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+
+            padding: 11px 0;
+
+            border-bottom: 1px solid #f1f5f9;
+
+            line-height: 1.5;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-dot {
+            flex-shrink: 0;
+
+            width: 8px;
+            height: 8px;
+
+            margin-top: 8px;
+
+            border-radius: 50%;
+
+            background: var(--primary);
+        }
+
+        .menu-name {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .menu-name .allergy {
+            margin-left: 5px;
+
+            color: #ef4444;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .nutrition {
+            margin-top: 18px;
+            padding-top: 15px;
+
+            border-top: 1px solid var(--border);
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        /* ------------------------------
+           Empty
+        ------------------------------ */
+
+        .empty {
+            grid-column: 1 / -1;
+
+            padding: 60px 20px;
+
+            border: 2px dashed #dbeafe;
+            border-radius: 22px;
+
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            margin: 0 0 8px;
+
+            font-size: 20px;
+        }
+
+        .empty p {
+            margin: 0;
+
+            color: var(--muted);
+        }
+
+        /* ------------------------------
+           Footer
+        ------------------------------ */
+
+        footer {
+            padding: 20px 0 40px;
+
+            color: var(--muted);
+
+            text-align: center;
+
+            font-size: 13px;
+        }
+
+        footer a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* ------------------------------
+           Mobile
+        ------------------------------ */
+
+        @media (max-width: 600px) {
+            header {
+                padding-top: 20px;
+            }
+
+            .hero {
+                padding: 30px 23px;
+                border-radius: 22px;
+            }
+
+            .search-card {
+                padding: 18px;
+            }
+
+            .search-row {
+                flex-direction: column;
+            }
+
+            .date-input {
+                width: 100%;
+            }
+
+            .search-button {
+                min-height: 50px;
+            }
+
+            .quick-buttons {
+                flex-wrap: wrap;
+            }
+
+            .date-title h2 {
+                font-size: 25px;
+            }
+
+            #mealContainer {
+                grid-template-columns: 1fr;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;div class="container"&gt;
+
+    &lt;!-- Header --&gt;
+    &lt;header&gt;
+        &lt;div class="hero"&gt;
+
+            &lt;div class="hero-content"&gt;
+
+                &lt;div class="school-badge"&gt;
+                    🍱 NEIS 급식정보
+                &lt;/div&gt;
+
+                &lt;h1&gt;
+                    송호고등학교&lt;br&gt;
+                    오늘의 급식
+                &lt;/h1&gt;
+
+                &lt;p&gt;
+                    원하는 날짜를 선택하면 송호고등학교의 급식 정보를 확인할 수 있습니다.
+                &lt;/p&gt;
+
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+    &lt;/header&gt;
+
+
+    &lt;!-- 검색 --&gt;
+    &lt;section class="search-card"&gt;
+
+        &lt;div class="search-title"&gt;
+            📅 급식 날짜 선택
+        &lt;/div&gt;
+
+        &lt;div class="search-row"&gt;
+
+            &lt;input
+                type="date"
+                id="dateInput"
+                class="date-input"
+            &gt;
+
+            &lt;button
+                id="searchButton"
+                class="search-button"
+            &gt;
+                🔍 급식 조회
+            &lt;/button&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class="quick-buttons"&gt;
+
+            &lt;button
+                class="quick-button"
+                onclick="setToday()"
+            &gt;
+                오늘
+            &lt;/button&gt;
+
+            &lt;button
+                class="quick-button"
+                onclick="moveDate(-1)"
+            &gt;
+                ← 이전날
+            &lt;/button&gt;
+
+            &lt;button
+                class="quick-button"
+                onclick="moveDate(1)"
+            &gt;
+                다음날 →
+            &lt;/button&gt;
+
+        &lt;/div&gt;
+
+    &lt;/section&gt;
+
+
+    &lt;!-- 상태 --&gt;
+    &lt;div id="status" class="status"&gt;&lt;/div&gt;
+
+
+    &lt;!-- 날짜 --&gt;
+    &lt;section class="date-title"&gt;
+
+        &lt;div class="small"&gt;
+            선택한 날짜
+        &lt;/div&gt;
+
+        &lt;h2 id="selectedDate"&gt;
+            -
+        &lt;/h2&gt;
+
+    &lt;/section&gt;
+
+
+    &lt;!-- 급식 --&gt;
+    &lt;main id="mealContainer"&gt;
+
+        &lt;div class="empty"&gt;
+
+            &lt;div class="empty-icon"&gt;
+                🍚
+            &lt;/div&gt;
+
+            &lt;h3&gt;
+                급식 정보를 불러오는 중입니다.
+            &lt;/h3&gt;
+
+            &lt;p&gt;
+                잠시만 기다려주세요.
+            &lt;/p&gt;
+
+        &lt;/div&gt;
+
+    &lt;/main&gt;
+
+
+    &lt;!-- Footer --&gt;
+    &lt;footer&gt;
+
+        &lt;div&gt;
+            데이터 제공:
+            &lt;a
+                href="https://open.neis.go.kr/"
+                target="_blank"
+                rel="noopener"
+            &gt;
+                나이스 교육정보 개방 포털
+            &lt;/a&gt;
+        &lt;/div&gt;
+
+        &lt;div style="margin-top:6px;"&gt;
+            송호고등학교 급식 조회 서비스
+        &lt;/div&gt;
+
+    &lt;/footer&gt;
+
+&lt;/div&gt;
+
+
+&lt;script&gt;
+
+    /*
+     * ================================================
+     * 송호고등학교 NEIS 급식 조회
+     * ================================================
+     *
+     * 교육청 코드 : J10
+     * 학교 코드   : 7530573
+     *
+     * XML API를 fetch → DOMParser로 직접 파싱합니다.
+     */
+
+
+    const API_BASE =
+        "https://open.neis.go.kr/hub/mealServiceDietInfo";
+
+
+    const SCHOOL_INFO = {
+        officeCode: "J10",
+        schoolCode: "7530573"
+    };
+
+
+    const dateInput =
+        document.getElementById("dateInput");
+
+    const searchButton =
+        document.getElementById("searchButton");
+
+    const mealContainer =
+        document.getElementById("mealContainer");
+
+    const selectedDate =
+        document.getElementById("selectedDate");
+
+    const status =
+        document.getElementById("status");
+
+
+    /*
+     * 오늘 날짜를 YYYY-MM-DD 형태로 반환
+     */
+    function getToday() {
+
+        const today = new Date();
+
+        const year =
+            today.getFullYear();
+
+        const month =
+            String(today.getMonth() + 1)
+                .padStart(2, "0");
+
+        const day =
+            String(today.getDate())
+                .padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+
+    /*
+     * YYYY-MM-DD → YYYY년 M월 D일 요일
+     */
+    function formatKoreanDate(dateString) {
+
+        const date =
+            new Date(dateString + "T00:00:00");
+
+        const weekdays = [
+            "일요일",
+            "월요일",
+            "화요일",
+            "수요일",
+            "목요일",
+            "금요일",
+            "토요일"
+        ];
+
+        return `${date.getFullYear()}년 ${
+            date.getMonth() + 1
+        }월 ${
+            date.getDate()
+        }일 ${
+            weekdays[date.getDay()]
+        }`;
+    }
+
+
+    /*
+     * 날짜 이동
+     */
+    function moveDate(amount) {
+
+        const current =
+            new Date(
+                dateInput.value + "T00:00:00"
+            );
+
+        current.setDate(
+            current.getDate() + amount
+        );
+
+        const year =
+            current.getFullYear();
+
+        const month =
+            String(current.getMonth() + 1)
+                .padStart(2, "0");
+
+        const day =
+            String(current.getDate())
+                .padStart(2, "0");
+
+        const newDate =
+            `${year}-${month}-${day}`;
+
+        dateInput.value = newDate;
+
+        loadMeal(newDate);
+    }
+
+
+    /*
+     * 오늘로 이동
+     */
+    function setToday() {
+
+        const today = getToday();
+
+        dateInput.value = today;
+
+        loadMeal(today);
+    }
+
+
+    /*
+     * 상태 메시지
+     */
+    function showStatus(message, type) {
+
+        status.textContent = message;
+
+        status.className =
+            "status " + type;
+    }
+
+
+    /*
+     * XML 내부 텍스트를 안전하게 가져오면서
+     * &lt;br&gt;을 줄바꿈으로 처리
+     */
+    function getTextWithBreaks(element) {
+
+        let result = "";
+
+        element.childNodes.forEach(node =&gt; {
+
+            if (node.nodeType === Node.TEXT_NODE) {
+
+                result += node.textContent;
+
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+
+                if (
+                    node.tagName.toLowerCase() === "br"
+                ) {
+
+                    result += "\n";
+
+                } else {
+
+                    result += node.textContent;
+
+                }
+
+            }
+
+        });
+
+        return result.trim();
+    }
+
+
+    /*
+     * 요리명에서 알레르기 번호 분리
+     *
+     * 예:
+     * 김치찌개(5.6.9.10)
+     */
+    function parseMenuName(menu) {
+
+        const match =
+            menu.match(/\(([\d.]+)\)\s*$/);
+
+        if (!match) {
+
+            return {
+                name: menu,
+                allergy: ""
+            };
+
+        }
+
+        return {
+
+            name: menu
+                .replace(match[0], "")
+                .trim(),
+
+            allergy: match[1]
+
+        };
+
+    }
+
+
+    /*
+     * 급식 정보 조회
+     */
+    async function loadMeal(dateString) {
+
+        if (!dateString) {
+
+            return;
+
+        }
+
+
+        selectedDate.textContent =
+            formatKoreanDate(dateString);
+
+
+        mealContainer.innerHTML = `
+            &lt;div class="empty"&gt;
+                &lt;div class="empty-icon"&gt;⏳&lt;/div&gt;
+                &lt;h3&gt;급식 정보를 불러오는 중...&lt;/h3&gt;
+                &lt;p&gt;NEIS 서버에서 데이터를 가져오고 있습니다.&lt;/p&gt;
+            &lt;/div&gt;
+        `;
+
+
+        showStatus(
+            "급식 정보를 조회하고 있습니다.",
+            "loading"
+        );
+
+
+        /*
+         * NEIS API 호출
+         *
+         * Type=xml
+         * pIndex=1
+         * pSize=100
+         */
+        const url =
+            API_BASE +
+            "?ATPT_OFCDC_SC_CODE=" +
+            encodeURIComponent(
+                SCHOOL_INFO.officeCode
+            ) +
+            "&amp;SD_SCHUL_CODE=" +
+            encodeURIComponent(
+                SCHOOL_INFO.schoolCode
+            ) +
+            "&amp;MLSV_YMD=" +
+            dateString.replaceAll("-", "") +
+            "&amp;Type=xml" +
+            "&amp;pIndex=1" +
+            "&amp;pSize=100";
+
+
+        try {
+
+            const response =
+                await fetch(url);
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "HTTP 오류: " +
+                    response.status
+                );
+
+            }
+
+
+            const xmlText =
+                await response.text();
+
+
+            /*
+             * XML 파싱
+             */
+            const parser =
+                new DOMParser();
+
+            const xml =
+                parser.parseFromString(
+                    xmlText,
+                    "application/xml"
+                );
+
+
+            /*
+             * XML 파싱 오류 확인
+             */
+            const parserError =
+                xml.querySelector(
+                    "parsererror"
+                );
+
+            if (parserError) {
+
+                throw new Error(
+                    "XML 데이터를 파싱할 수 없습니다."
+                );
+
+            }
+
+
+            /*
+             * row 찾기
+             */
+            const rows =
+                Array.from(
+                    xml.getElementsByTagName("row")
+                );
+
+
+            /*
+             * 데이터 없음
+             */
+            if (rows.length === 0) {
+
+                showEmpty();
+
+                showStatus(
+                    "선택한 날짜에는 등록된 급식 정보가 없습니다.",
+                    "success"
+                );
+
+                return;
+            }
+
+
+            /*
+             * 급식 데이터 추출
+             */
+            const meals =
+                rows.map(row =&gt; {
+
+                    const get =
+                        tag =&gt; {
+
+                            const element =
+                                row.getElementsByTagName(
+                                    tag
+                                )[0];
+
+                            return element
+                                ? element.textContent.trim()
+                                : "";
+                        };
+
+
+                    return {
+
+                        date:
+                            get("MLSV_YMD"),
+
+                        mealType:
+                            get("MMEAL_SC_NM"),
+
+                        menu:
+                            get("DDISH_NM"),
+
+                        calorie:
+                            get("CAL_INFO"),
+
+                        nutrition:
+                            get("NTR_INFO"),
+
+                        origin:
+                            get("ORPLC_INFO")
+
+                    };
+
+                });
+
+
+            renderMeals(meals);
+
+
+            showStatus(
+                `${meals.length}개의 급식 정보를 불러왔습니다.`,
+                "success"
+            );
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            mealContainer.innerHTML = `
+                &lt;div class="empty"&gt;
+
+                    &lt;div class="empty-icon"&gt;
+                        ⚠️
+                    &lt;/div&gt;
+
+                    &lt;h3&gt;
+                        급식 정보를 불러오지 못했습니다.
+                    &lt;/h3&gt;
+
+                    &lt;p&gt;
+                        잠시 후 다시 시도해주세요.
+                    &lt;/p&gt;
+
+                &lt;/div&gt;
+            `;
+
+
+            showStatus(
+                "API 요청 중 오류가 발생했습니다: " +
+                error.message,
+                "error"
+            );
+
+        }
+
+    }
+
+
+    /*
+     * 급식 화면 출력
+     */
+    function renderMeals(meals) {
+
+        mealContainer.innerHTML = "";
+
+
+        meals.forEach(meal =&gt; {
+
+            /*
+             * &lt;br/&gt; 기준으로 메뉴 분리
+             */
+            const menuArray =
+                meal.menu
+                    .split(/&lt;br\s*\/?&gt;/gi)
+                    .map(item =&gt; item.trim())
+                    .filter(Boolean);
+
+
+            const card =
+                document.createElement("article");
+
+            card.className =
+                "meal-card";
+
+
+            /*
+             * 급식 종류별 아이콘
+             */
+            let icon = "🍱";
+
+            if (
+                meal.mealType.includes("조식")
+            ) {
+
+                icon = "🌅";
+
+            } else if (
+                meal.mealType.includes("중식")
+            ) {
+
+                icon = "🍚";
+
+            } else if (
+                meal.mealType.includes("석식")
+            ) {
+
+                icon = "🌙";
+
+            }
+
+
+            /*
+             * 메뉴 HTML
+             */
+            const menuHTML =
+                menuArray.map(item =&gt; {
+
+                    const parsed =
+                        parseMenuName(item);
+
+
+                    const allergyHTML =
+                        parsed.allergy
+                            ? `&lt;span class="allergy"&gt;
+                                알레르기 ${parsed.allergy}
+                               &lt;/span&gt;`
+                            : "";
+
+
+                    return `
+                        &lt;li class="menu-item"&gt;
+
+                            &lt;span class="menu-dot"&gt;&lt;/span&gt;
+
+                            &lt;span class="menu-name"&gt;
+                                ${escapeHTML(parsed.name)}
+                                ${allergyHTML}
+                            &lt;/span&gt;
+
+                        &lt;/li&gt;
+                    `;
+
+                }).join("");
+
+
+            card.innerHTML = `
+
+                &lt;div class="meal-header"&gt;
+
+                    &lt;div class="meal-type"&gt;
+                        ${icon}
+                        ${escapeHTML(meal.mealType)}
+                    &lt;/div&gt;
+
+                    &lt;div class="meal-time"&gt;
+                        ${meal.date}
+                    &lt;/div&gt;
+
+                &lt;/div&gt;
+
+
+                &lt;ul class="menu-list"&gt;
+                    ${menuHTML}
+                &lt;/ul&gt;
+
+
+                ${
+                    meal.calorie
+                    ? `
+                        &lt;div class="nutrition"&gt;
+                            🔥 ${escapeHTML(meal.calorie)}
+                        &lt;/div&gt;
+                    `
+                    : ""
+                }
+
+            `;
+
+
+            mealContainer.appendChild(card);
+
+        });
+
+    }
+
+
+    /*
+     * HTML 특수문자 이스케이프
+     */
+    function escapeHTML(value) {
+
+        return String(value)
+            .replaceAll("&amp;", "&amp;amp;")
+            .replaceAll("&lt;", "&amp;lt;")
+            .replaceAll("&gt;", "&amp;gt;")
+            .replaceAll('"', "&amp;quot;")
+            .replaceAll("'", "&amp;#039;");
+
+    }
+
+
+    /*
+     * 데이터가 없을 때
+     */
+    function showEmpty() {
+
+        mealContainer.innerHTML = `
+
+            &lt;div class="empty"&gt;
+
+                &lt;div class="empty-icon"&gt;
+                    🍽️
+                &lt;/div&gt;
+
+                &lt;h3&gt;
+                    급식 정보가 없습니다.
+                &lt;/h3&gt;
+
+                &lt;p&gt;
+                    선택한 날짜에는 등록된 급식이 없거나
+                    급식이 제공되지 않는 날입니다.
+                &lt;/p&gt;
+
+            &lt;/div&gt;
+
+        `;
+
+    }
+
+
+    /*
+     * 이벤트
+     */
+    searchButton.addEventListener(
+        "click",
+        () =&gt; {
+
+            loadMeal(
+                dateInput.value
+            );
+
+        }
+    );
+
+
+    /*
+     * Enter 키로 조회
+     */
+    dateInput.addEventListener(
+        "keydown",
+        event =&gt; {
+
+            if (event.key === "Enter") {
+
+                loadMeal(
+                    dateInput.value
+                );
+
+            }
+
+        }
+    );
+
+
+    /*
+     * 초기 실행
+     *
+     * 2026-09-09 현재 날짜
+     */
+    const initialDate = getToday();
+
+    dateInput.value = initialDate;
+
+    loadMeal(initialDate);
+
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+```
+</code></pre></link></div></details><p class="" dir="auto" id="3d684122-f55a-80c3-a253-e91045a169fa">
+</p><p class="" dir="auto" id="3d684122-f55a-8077-8fb7-d983239c79eb">
+</p><p class="" dir="auto" id="3d684122-f55a-80b0-8f67-f1a5f6e7bf0c">급식 앱<br/></p><figure dir="ltr" id="3fe84122-f55a-8060-bd65-e5df2ed89f63"><div class="source"><a href="https://luminous-griffin-70511c.netlify.app/" rel="noopener noreferrer" target="_blank">https://luminous-griffin-70511c.netlify.app/</a></div></figure><details class="toggle" dir="auto" id="3d684122-f55a-8080-833a-e80688066c12" open=""><summary>1. 어떤 앱 개선을 이뤄낼지 아이디어 제시 (최소 3개)<br/>급식 정보 제공 웹앱+ 기능 추가</summary><div class="indented"><ol class="numbered-list" dir="auto" id="3d684122-f55a-8038-8c06-f280ad998a73" start="1" type="1"><li>학사 일정 제공</li></ol><ol class="numbered-list" dir="auto" id="3d684122-f55a-80fa-a647-c159572959c0" start="2" type="1"><li>시간표 제공</li></ol><ol class="numbered-list" dir="auto" id="3d684122-f55a-8027-9a3d-dcab3c3aab24" start="3" type="1"><li>공부 시간 기록</li></ol><p class="" dir="auto" id="3d684122-f55a-8017-867b-d71ff6583e23">
+</p></div></details><details class="toggle" dir="auto" id="3d684122-f55a-80ce-89b2-ee5cb5774862" open=""><summary>2. 3개의 장단점, 흥미로운 점 1개씩 소개</summary><div class="indented"><h3 class="" dir="auto" id="3d684122-f55a-808d-a581-fb809f6657ce">학사일정</h3><p class="" dir="auto" id="3d684122-f55a-80a3-899c-c90d5aa3591a">장점</p><ul class="bulleted-list" dir="auto" id="3d684122-f55a-804b-9e05-f2b388f37527"><li style="list-style-type:disc">시험, 방학, 축제, 체험학습 등 학교의 주요 일정을 한눈에 확인할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8048-8706-dafd90575e90"><li style="list-style-type:disc">중요한 일정을 놓치는 것을 줄일 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80bc-b1d7-c6c146b83824"><li style="list-style-type:disc">주간·월간 단위로 일정을 확인할 수 있어 편리함</li></ul><p class="" dir="auto" id="3d684122-f55a-806c-887e-edb8b3d9bd1b">단점</p><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8039-9bc9-e5984234d83f"><li style="list-style-type:disc">학교 일정이 변경되면 앱의 정보도 수정해야 함</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80bd-a7e2-ff5b5597017a"><li style="list-style-type:disc">일정이 많아지면 화면이 복잡해질 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-803a-a985-eed69b6d2963"><li style="list-style-type:disc">정확한 학교 일정 데이터를 지속적으로 관리해야 함</li></ul><p class="" dir="auto" id="3d684122-f55a-80ee-8e64-eb7618059f44">흥미로운 점</p><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80a5-ad04-f08639b8b365"><li style="list-style-type:disc">중간고사, 기말고사, 방학 등을 D-Day로 표시할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80fa-9869-c288e3368283"><li style="list-style-type:disc">오늘·이번 주·이번 달 일정으로 구분해서 확인할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8071-a0c8-e3d0b44e7840"><li style="list-style-type:disc">축제, 체육대회, 시험 등에 아이콘을 다르게 표시할 수 있음</li></ul><hr dir="auto" id="3d684122-f55a-80ed-ad49-c041b14d191f"/><h3 class="" dir="auto" id="3d684122-f55a-8013-aa36-f3b2b448c83c">시간표</h3><p class="" dir="auto" id="3d684122-f55a-80a6-8e9f-fd18ee0771b2">장점</p><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8054-bc64-f2519657c4c5"><li style="list-style-type:disc">오늘 어떤 수업이 있는지 빠르게 확인할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8010-8f46-f6e82cf17432"><li style="list-style-type:disc">현재 수업과 다음 수업을 쉽게 확인할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-808e-9d23-c7f3cfcb6578"><li style="list-style-type:disc">종이 시간표를 따로 확인할 필요가 없어 편리함</li></ul><p class="" dir="auto" id="3d684122-f55a-80f2-9e44-d847f84deeb5">단점</p><ul class="bulleted-list" dir="auto" id="3d684122-f55a-808a-be7c-d0bcc05df671"><li style="list-style-type:disc">시간표가 변경될 경우 새로운 정보를 반영해야 함</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8053-a55b-f5f15063955b"><li style="list-style-type:disc">교체수업이나 특별수업이 있으면 관리가 복잡해질 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80bd-92e2-e50b22476a02"><li style="list-style-type:disc">학년·반마다 시간표가 달라 관리할 정보가 많아질 수 있음</li></ul><p class="" dir="auto" id="3d684122-f55a-8096-a9f2-cbc3f0d3466f">흥미로운 점</p><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8082-afd3-ffe43755a969"><li style="list-style-type:disc">현재 진행 중인 수업을 자동으로 강조할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80fe-9bb5-c87a8ea5c461"><li style="list-style-type:disc">“다음 수업까지 12분”처럼 남은 시간을 실시간으로 보여줄 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80f2-b559-fb205f518f30"><li style="list-style-type:disc">과목별로 아이콘이나 색상을 다르게 설정할 수 있음</li></ul><hr dir="auto" id="3d684122-f55a-8059-b805-e9cfae9132f2"/><h3 class="" dir="auto" id="3d684122-f55a-8012-a8fd-e1018430d8e8">공부 시간 기록</h3><p class="" dir="auto" id="3d684122-f55a-8040-968f-fbfdda32eaec">장점</p><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8087-9d85-fb281b002117"><li style="list-style-type:disc">실제 공부한 시간을 기록해서 자신의 학습량을 확인할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8086-ab9a-cb0a1bae2f8f"><li style="list-style-type:disc">목표 공부 시간을 설정하고 달성 여부를 확인할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8027-befb-c0582c0700d3"><li style="list-style-type:disc">공부 습관을 만드는 데 도움을 줄 수 있음</li></ul><p class="" dir="auto" id="3d684122-f55a-80a9-8c94-fc4b09c0e087">단점</p><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80e5-aaea-c8ffac4bf5ac"><li style="list-style-type:disc">타이머를 켜는 것을 잊으면 정확한 공부 시간을 기록하기 어려움</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-804d-824e-f5b4187d607f"><li style="list-style-type:disc">공부 시간만으로 실제 학습 성과를 판단하기는 어려움</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8050-bf4b-d758d5ff60b3"><li style="list-style-type:disc">장시간 타이머를 켜놓고 공부하지 않는 경우 기록이 부정확할 수 있음</li></ul><p class="" dir="auto" id="3d684122-f55a-80cc-b82d-c45619508585">흥미로운 점</p><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8097-a895-fbe73cbc7e75"><li style="list-style-type:disc">오늘·이번 주·이번 달 총 공부 시간을 그래프로 보여줄 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-800f-996e-ee7eb1f57bd1"><li style="list-style-type:disc">과목별로 공부 시간을 기록해서 어떤 과목에 시간을 많이 투자했는지 확인할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8013-a22b-c179b9eb586f"><li style="list-style-type:disc">“오늘 목표 3시간 → 현재 2시간 15분”처럼 목표 달성률을 보여줄 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-801f-8a96-cdbcfcaab321"><li style="list-style-type:disc">연속으로 공부한 날을 기록해 성장률 확인 가능</li></ul></div></details><details class="toggle" dir="auto" id="3d684122-f55a-809c-887e-fdc7df7a94d1" open=""><summary>3. 그중 최종 1개 선정</summary><div class="indented"><p class="" dir="auto" id="3d684122-f55a-8015-8211-d123ee5ccb4f">학사 일정</p></div></details><details class="toggle" dir="auto" id="3d684122-f55a-80a1-98c2-f0625db6406d" open=""><summary>4. 앱의 주요 기능 설명</summary><div class="indented"><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8084-84a9-f529dccc38e4"><li style="list-style-type:disc">대상자<ul class="bulleted-list" dir="auto" id="3d684122-f55a-8064-a5f0-ed2b404ac7ff"><li style="list-style-type:circle">송호고등학교 학생들을 대상으로 함.</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80ac-9fd0-db1d4768f2ff"><li style="list-style-type:circle">학생들이 학교생활에 필요한 정보를 한 번에 확인할 수 있도록 만든 앱임.</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-806e-bd89-d037ccd39c2f"><li style="list-style-type:disc">기능<ul class="bulleted-list" dir="auto" id="3d684122-f55a-80e7-8475-dfa3f7693c00"><li style="list-style-type:circle"><mark class="highlight-default" data-notion-highlight="default">학교 일정 확인: 시험, 행사, 방학 등의 일정을 날짜별로 확인할 수 있음.</mark></li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-804b-b4f7-f7a959a709d1"><li style="list-style-type:circle"><mark class="highlight-default" data-notion-highlight="default">급식 확인: 오늘이나 원하는 날짜의 급식 메뉴를 확인할 수 있고, 일주일 단위로도 볼 수 있음.</mark></li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80f3-9cc2-ef52e143f5dc"><li style="list-style-type:circle"><mark class="highlight-default" data-notion-highlight="default">주간·월간 일정 확인: 일주일이나</mark> 한 달 동안의 일정을 가로로 넘기면서 편하게 확인할 수 있음.</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-804b-adb9-e693ec0c414c"><li style="list-style-type:circle">개인 일정 추가: 수행평가, 동아리, 학원 등 자신만의 일정을 직접 추가할 수 있음.</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80f5-8295-e41d81d4506c"><li style="list-style-type:circle">시험 D-Day: 중간고사와 기말고사까지 남은 날짜를 확인할 수 있음.</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-809e-b3fe-facc09f107f6"><li style="list-style-type:disc">예상 효과<ul class="bulleted-list" dir="auto" id="3d684122-f55a-80a8-9b42-fc11a7c03d78"><li style="list-style-type:circle">학교 일정과 급식 정보를 여러 곳에서 찾아보는 불편함을 줄일 수 있음.</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80d5-83c5-c7f485f1e9f7"><li style="list-style-type:circle">시험이나 학교 행사를 미리 확인해서 시간을 효율적으로 관리할 수 있음.</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-80ca-b133-cd95fd1b5c6a"><li style="list-style-type:circle">개인 일정까지 같이 관리하면서 계획적인 학교생활을 하는 데 도움이 됨.</li></ul><ul class="bulleted-list" dir="auto" id="3d684122-f55a-8079-a506-f06c4728210f"><li style="list-style-type:circle">급식 메뉴를 미리 확인할 수 있어서 학생들의 편의성도 높아질 것으로 기대됨.</li></ul></li></ul></div></details><details class="toggle" dir="auto" id="3d684122-f55a-80b6-bea0-d38be4adede9" open=""><summary>5. 앱 제작 및 배포<br/></summary><div class="indented"><p class="" dir="auto" id="3d684122-f55a-80c1-8325-e287c8d72157"><a href="https://open.neis.go.kr/hub/SchoolSchedule?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530573" rel="noopener noreferrer" target="_blank">https://open.neis.go.kr/hub/SchoolSchedule?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530573</a><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530573&amp;MLSV_YMD=20260909" rel="noopener noreferrer" target="_blank">https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530573&amp;MLSV_YMD=20260909</a></p><p class="" dir="auto" id="3d684122-f55a-80e4-af32-f83932352503">위 apiURL을 참고해서 송호 고등학교 학사일정과 급식 정보 제공 웹앱을 만들어주세요.<br/>별도 apikey는 필요없고 apiURL만 참고하면 됩니다.<br/>이용자가 한달, 일주일, 원하는 날 중 하나를 선택하면 해당 기간의 학사일정과 급식 정보가 제공되게 해주세요.<br/>중간고사, 기말고사 얼마나 남았는 지 확인할 수 있게 화면 상단에 띄워주세요.<br/>XML 파싱하게 해주세요.<br/>html, css, js 하나로 만들어주세요.</p><p class="" dir="auto" id="3d684122-f55a-807b-929f-faf10621dd3d">
+</p><p class="" dir="auto" id="3d684122-f55a-808b-9f27-c635f6061dbe">데이터 셋을 이용 송호 고등학교의 학사 일정과 급식 정보를 바탕으로 ai에게 제작 요청</p><p class="" dir="auto" id="3d684122-f55a-80bd-8970-fd537316550d">→ 다크 모드, 급식 정보 확인이 불편한 문제 발견, 학사 정보에 시험 일정이 표기되지 않음</p><p class="" dir="auto" id="3d684122-f55a-8003-ac0e-e9486cf5877d">→ 다크 모드를 제거하고 일주일, 한달 급식 정보 확인을 일주일 단위로 위아래가 아닌 양옆으로 스크롤하게 변경. 일정을 학생이 직접 입력할 수 있게 기능 추가</p><details class="toggle" dir="auto" id="3d684122-f55a-8068-9dcf-f7c226d928c2" open=""><summary>코드</summary><div class="indented"><pre class="code code-wrap" data-notion-code-syntax="html" id="3d684122-f55a-80ca-8e6e-ed5705aaedc6"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">```html
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+&lt;title&gt;송호고등학교 학교생활&lt;/title&gt;
+
+&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
+&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;
+
+&lt;style&gt;
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family:
+        Pretendard,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    background: #f5f7fb;
+    color: #172033;
+}
+
+/* ========================================
+   카드
+======================================== */
+
+.glass {
+    background: rgba(255,255,255,.95);
+    border: 1px solid #e5e7eb;
+    box-shadow:
+        0 8px 30px rgba(15,23,42,.06);
+}
+
+.gradient-text {
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #0891b2
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ========================================
+   가로 스크롤
+======================================== */
+
+.horizontal-scroll {
+    display: flex;
+    gap: 16px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 6px 4px 18px;
+
+    scroll-snap-type: x mandatory;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+    height: 9px;
+}
+
+.horizontal-scroll::-webkit-scrollbar-track {
+    background: #e5e7eb;
+    border-radius: 20px;
+}
+
+.horizontal-scroll::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 20px;
+}
+
+.horizontal-scroll::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* ========================================
+   주간 카드
+======================================== */
+
+.week-day-card {
+    flex: 0 0 270px;
+
+    scroll-snap-align: start;
+
+    min-height: 470px;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 5px 20px rgba(15,23,42,.06);
+
+    overflow: hidden;
+
+    transition: .2s;
+}
+
+.week-day-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(15,23,42,.1);
+}
+
+/* ========================================
+   주 단위 카드
+======================================== */
+
+.week-group {
+    flex: 0 0 calc(100vw - 80px);
+
+    max-width: 1100px;
+
+    scroll-snap-align: start;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 28px;
+
+    padding: 18px;
+
+    box-shadow:
+        0 8px 30px rgba(15,23,42,.07);
+}
+
+.week-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 4px 5px 15px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    margin-bottom: 15px;
+}
+
+.week-days-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(7, minmax(130px, 1fr));
+
+    gap: 10px;
+
+    overflow-x: auto;
+}
+
+/* ========================================
+   월간 주간 카드 내부
+======================================== */
+
+.month-day {
+    min-width: 130px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 18px;
+
+    padding: 13px;
+
+    min-height: 300px;
+}
+
+.month-day.today {
+    border: 2px solid #3b82f6;
+    background: #eff6ff;
+}
+
+.month-day.weekend {
+    background: #f8fafc;
+}
+
+.month-day-header {
+    padding-bottom: 10px;
+
+    margin-bottom: 10px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* ========================================
+   오늘 강조
+======================================== */
+
+.today-header {
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #0891b2
+        );
+
+    color: white;
+}
+
+/* ========================================
+   급식
+======================================== */
+
+.menu-item {
+    position: relative;
+
+    padding-left: 16px;
+
+    font-size: 13px;
+
+    line-height: 1.55;
+
+    color: #334155;
+}
+
+.menu-item::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 8px;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #f97316;
+}
+
+/* ========================================
+   내 일정
+======================================== */
+
+.my-schedule {
+    background: #ecfdf5;
+
+    border:
+        1px solid #a7f3d0;
+
+    color: #065f46;
+
+    border-radius: 12px;
+
+    padding: 9px;
+
+    font-size: 13px;
+}
+
+/* ========================================
+   로딩
+======================================== */
+
+.loading-spinner {
+    width: 26px;
+    height: 26px;
+
+    border: 3px solid #e2e8f0;
+
+    border-top-color: #2563eb;
+
+    border-radius: 50%;
+
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+/* ========================================
+   모바일
+======================================== */
+
+@media(max-width: 768px) {
+
+    .week-day-card {
+        flex: 0 0 82vw;
+    }
+
+    .week-group {
+        flex: 0 0 92vw;
+    }
+
+    .week-days-grid {
+        grid-template-columns:
+            repeat(7, 130px);
+
+        overflow-x: auto;
+    }
+
+}
+
+&lt;/style&gt;
+&lt;/head&gt;
+
+
+&lt;body&gt;
+
+&lt;!-- ========================================
+     HEADER
+======================================== --&gt;
+
+&lt;header class="max-w-6xl mx-auto px-5 pt-8 pb-6"&gt;
+
+    &lt;div class="
+        flex
+        flex-col
+        md:flex-row
+        md:items-end
+        md:justify-between
+        gap-5
+    "&gt;
+
+        &lt;div&gt;
+
+            &lt;div class="
+                flex
+                items-center
+                gap-2
+                text-blue-600
+                text-sm
+                font-bold
+                mb-2
+            "&gt;
+
+                &lt;i
+                    data-lucide="school"
+                    class="w-4 h-4"
+                &gt;&lt;/i&gt;
+
+                SONGHO HIGH SCHOOL
+
+            &lt;/div&gt;
+
+
+            &lt;h1 class="
+                text-3xl
+                md:text-5xl
+                font-black
+                tracking-tight
+            "&gt;
+
+                송호고등학교
+
+                &lt;span class="gradient-text"&gt;
+                    학교생활
+                &lt;/span&gt;
+
+            &lt;/h1&gt;
+
+
+            &lt;p class="
+                text-slate-500
+                mt-3
+            "&gt;
+
+                일정과 급식 정보를 한눈에 확인하세요.
+
+            &lt;/p&gt;
+
+        &lt;/div&gt;
+
+
+        &lt;div class="
+            glass
+            rounded-2xl
+            px-5
+            py-4
+            min-w-[220px]
+        "&gt;
+
+            &lt;div class="
+                text-xs
+                text-slate-400
+            "&gt;
+                오늘
+            &lt;/div&gt;
+
+
+            &lt;div
+                id="todayText"
+                class="
+                    font-bold
+                    text-lg
+                    mt-1
+                "
+            &gt;&lt;/div&gt;
+
+        &lt;/div&gt;
+
+    &lt;/div&gt;
+
+&lt;/header&gt;
+
+
+&lt;main class="max-w-6xl mx-auto px-5 pb-16"&gt;
+
+
+&lt;!-- ========================================
+     시험 D-DAY
+======================================== --&gt;
+
+&lt;section class="
+    grid
+    md:grid-cols-2
+    gap-4
+    mb-7
+"&gt;
+
+
+    &lt;div class="
+        glass
+        rounded-3xl
+        p-6
+        overflow-hidden
+    "&gt;
+
+        &lt;div class="
+            flex
+            items-center
+            gap-3
+            mb-3
+        "&gt;
+
+            &lt;div class="
+                w-11
+                h-11
+                rounded-2xl
+                bg-blue-50
+                flex
+                items-center
+                justify-center
+            "&gt;
+
+                &lt;i
+                    data-lucide="book-open-check"
+                    class="text-blue-600"
+                &gt;&lt;/i&gt;
+
+            &lt;/div&gt;
+
+
+            &lt;div&gt;
+
+                &lt;div class="
+                    text-sm
+                    text-slate-400
+                "&gt;
+                    다음 시험
+                &lt;/div&gt;
+
+
+                &lt;div
+                    id="nextExamName"
+                    class="
+                        font-bold
+                        text-lg
+                    "
+                &gt;
+                    시험 일정 확인 중...
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+
+
+        &lt;div class="
+            flex
+            items-end
+            gap-2
+        "&gt;
+
+            &lt;span
+                id="nextExamDday"
+                class="
+                    text-4xl
+                    font-black
+                    text-blue-600
+                "
+            &gt;
+                -
+            &lt;/span&gt;
+
+
+            &lt;span class="
+                text-slate-400
+                mb-1
+            "&gt;
+                남음
+            &lt;/span&gt;
+
+        &lt;/div&gt;
+
+
+        &lt;div
+            id="nextExamDate"
+            class="
+                text-sm
+                text-slate-400
+                mt-2
+            "
+        &gt;&lt;/div&gt;
+
+    &lt;/div&gt;
+
+
+    &lt;div class="
+        glass
+        rounded-3xl
+        p-6
+    "&gt;
+
+        &lt;div class="
+            flex
+            items-center
+            gap-3
+            mb-3
+        "&gt;
+
+            &lt;div class="
+                w-11
+                h-11
+                rounded-2xl
+                bg-purple-50
+                flex
+                items-center
+                justify-center
+            "&gt;
+
+                &lt;i
+                    data-lucide="graduation-cap"
+                    class="text-purple-600"
+                &gt;&lt;/i&gt;
+
+            &lt;/div&gt;
+
+
+            &lt;div&gt;
+
+                &lt;div class="
+                    text-sm
+                    text-slate-400
+                "&gt;
+                    시험 일정
+                &lt;/div&gt;
+
+
+                &lt;div class="
+                    font-bold
+                    text-lg
+                "&gt;
+                    중간·기말고사
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+
+
+        &lt;p
+            id="examDescription"
+            class="
+                text-sm
+                text-slate-500
+                leading-6
+            "
+        &gt;
+            일정에서 시험 일정을 자동으로 찾아 표시합니다.
+        &lt;/p&gt;
+
+    &lt;/div&gt;
+
+&lt;/section&gt;
+
+
+&lt;!-- ========================================
+     조회 범위
+======================================== --&gt;
+
+&lt;section class="
+    glass
+    rounded-3xl
+    p-4
+    md:p-5
+    mb-6
+"&gt;
+
+    &lt;div class="
+        flex
+        flex-col
+        lg:flex-row
+        gap-4
+        lg:items-center
+        lg:justify-between
+    "&gt;
+
+
+        &lt;div class="
+            flex
+            flex-wrap
+            gap-2
+        "&gt;
+
+            &lt;button
+                class="
+                    range-btn
+                    active
+                    px-4
+                    py-2.5
+                    rounded-xl
+                    bg-blue-600
+                    text-white
+                    text-sm
+                    font-bold
+                "
+                data-range="today"
+            &gt;
+                오늘
+            &lt;/button&gt;
+
+
+            &lt;button
+                class="
+                    range-btn
+                    px-4
+                    py-2.5
+                    rounded-xl
+                    bg-slate-100
+                    text-slate-600
+                    text-sm
+                    font-semibold
+                "
+                data-range="week"
+            &gt;
+                일주일
+            &lt;/button&gt;
+
+
+            &lt;button
+                class="
+                    range-btn
+                    px-4
+                    py-2.5
+                    rounded-xl
+                    bg-slate-100
+                    text-slate-600
+                    text-sm
+                    font-semibold
+                "
+                data-range="month"
+            &gt;
+                한 달
+            &lt;/button&gt;
+
+
+            &lt;button
+                class="
+                    range-btn
+                    px-4
+                    py-2.5
+                    rounded-xl
+                    bg-slate-100
+                    text-slate-600
+                    text-sm
+                    font-semibold
+                "
+                data-range="custom"
+            &gt;
+                원하는 날
+            &lt;/button&gt;
+
+        &lt;/div&gt;
+
+
+        &lt;div
+            id="customDateArea"
+            class="
+                hidden
+                flex
+                gap-2
+            "
+        &gt;
+
+            &lt;input
+                id="customDate"
+                type="date"
+                class="
+                    bg-white
+                    border
+                    border-slate-300
+                    rounded-xl
+                    px-4
+                    py-2.5
+                    text-sm
+                    outline-none
+                    focus:border-blue-500
+                "
+            &gt;
+
+
+            &lt;button
+                id="customSearchBtn"
+                class="
+                    px-4
+                    py-2.5
+                    rounded-xl
+                    bg-blue-600
+                    hover:bg-blue-500
+                    text-white
+                    font-semibold
+                    text-sm
+                "
+            &gt;
+                조회
+            &lt;/button&gt;
+
+        &lt;/div&gt;
+
+    &lt;/div&gt;
+
+&lt;/section&gt;
+
+
+&lt;!-- ========================================
+     학생 일정 추가
+======================================== --&gt;
+
+&lt;section class="
+    glass
+    rounded-3xl
+    p-5
+    md:p-6
+    mb-6
+"&gt;
+
+    &lt;div class="mb-5"&gt;
+
+        &lt;div class="
+            flex
+            items-center
+            gap-2
+        "&gt;
+
+            &lt;div class="
+                w-10
+                h-10
+                rounded-xl
+                bg-emerald-50
+                flex
+                items-center
+                justify-center
+            "&gt;
+
+                &lt;i
+                    data-lucide="square-pen"
+                    class="w-5 h-5 text-emerald-600"
+                &gt;&lt;/i&gt;
+
+            &lt;/div&gt;
+
+
+            &lt;div&gt;
+
+                &lt;h2 class="font-black text-lg"&gt;
+                    내 일정 추가
+                &lt;/h2&gt;
+
+
+                &lt;p class="
+                    text-xs
+                    text-slate-400
+                    mt-1
+                "&gt;
+                    학생이 직접 일정을 등록할 수 있습니다.
+                &lt;/p&gt;
+
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+
+    &lt;/div&gt;
+
+
+    &lt;div class="
+        grid
+        md:grid-cols-[180px_1fr_auto]
+        gap-3
+    "&gt;
+
+        &lt;input
+            id="userScheduleDate"
+            type="date"
+            class="
+                w-full
+                bg-white
+                border
+                border-slate-300
+                rounded-xl
+                px-4
+                py-3
+                outline-none
+                focus:border-emerald-500
+            "
+        &gt;
+
+
+        &lt;input
+            id="userScheduleText"
+            type="text"
+            maxlength="100"
+            placeholder="예: 수학 수행평가, 동아리 활동..."
+            class="
+                w-full
+                bg-white
+                border
+                border-slate-300
+                rounded-xl
+                px-4
+                py-3
+                outline-none
+                focus:border-emerald-500
+            "
+        &gt;
+
+
+        &lt;button
+            id="addScheduleBtn"
+            class="
+                px-5
+                py-3
+                rounded-xl
+                bg-emerald-600
+                hover:bg-emerald-500
+                text-white
+                transition
+                font-bold
+                whitespace-nowrap
+            "
+        &gt;
+
+            &lt;i
+                data-lucide="plus"
+                class="w-4 h-4 inline-block mr-1"
+            &gt;&lt;/i&gt;
+
+            일정 추가
+
+        &lt;/button&gt;
+
+    &lt;/div&gt;
+
+
+    &lt;div class="
+        mt-3
+        text-xs
+        text-slate-400
+    "&gt;
+        ※ 직접 추가한 일정은 이 브라우저에 저장됩니다.
+    &lt;/div&gt;
+
+&lt;/section&gt;
+
+
+&lt;!-- ========================================
+     상태
+======================================== --&gt;
+
+&lt;section
+    id="statusBox"
+    class="
+        hidden
+        glass
+        rounded-2xl
+        px-5
+        py-4
+        mb-5
+    "
+&gt;
+
+    &lt;div class="
+        flex
+        items-center
+        gap-3
+    "&gt;
+
+        &lt;div class="loading-spinner"&gt;&lt;/div&gt;
+
+        &lt;span
+            id="statusText"
+            class="
+                text-sm
+                text-slate-500
+            "
+        &gt;
+            정보를 불러오는 중...
+        &lt;/span&gt;
+
+    &lt;/div&gt;
+
+&lt;/section&gt;
+
+
+&lt;!-- ========================================
+     콘텐츠
+======================================== --&gt;
+
+&lt;section id="content"&gt;&lt;/section&gt;
+
+
+&lt;/main&gt;
+
+
+&lt;script&gt;
+
+/* ========================================
+   기본 설정
+======================================== */
+
+const SCHOOL_CODE = "7530573";
+const OFFICE_CODE = "J10";
+
+const SCHOOL_SCHEDULE_API =
+    "https://open.neis.go.kr/hub/SchoolSchedule";
+
+const MEAL_API =
+    "https://open.neis.go.kr/hub/mealServiceDietInfo";
+
+
+let currentRange = "today";
+
+let customDate = null;
+
+let scheduleData = [];
+
+let mealData = [];
+
+
+/* ========================================
+   학생 직접 입력 일정
+======================================== */
+
+let userSchedules =
+    JSON.parse(
+        localStorage.getItem(
+            "songhoUserSchedules"
+        ) || "[]"
+    );
+
+
+function saveUserSchedules() {
+
+    localStorage.setItem(
+        "songhoUserSchedules",
+        JSON.stringify(userSchedules)
+    );
+
+}
+
+
+function addUserSchedule() {
+
+    const date =
+        document.getElementById(
+            "userScheduleDate"
+        ).value;
+
+
+    const text =
+        document.getElementById(
+            "userScheduleText"
+        ).value.trim();
+
+
+    if (!date) {
+
+        alert(
+            "일정 날짜를 선택해주세요."
+        );
+
+        return;
+
+    }
+
+
+    if (!text) {
+
+        alert(
+            "일정 내용을 입력해주세요."
+        );
+
+        return;
+
+    }
+
+
+    userSchedules.push({
+
+        id: Date.now(),
+
+        date: date.replaceAll("-", ""),
+
+        text: text
+
+    });
+
+
+    saveUserSchedules();
+
+
+    document.getElementById(
+        "userScheduleText"
+    ).value = "";
+
+
+    alert(
+        "일정이 추가되었습니다."
+    );
+
+
+    render();
+
+    updateExamCountdown();
+
+}
+
+
+function deleteUserSchedule(id) {
+
+    if (
+        !confirm(
+            "이 일정을 삭제할까요?"
+        )
+    ) {
+        return;
+    }
+
+
+    userSchedules =
+        userSchedules.filter(
+            item =&gt;
+                item.id !== id
+        );
+
+
+    saveUserSchedules();
+
+
+    render();
+
+    updateExamCountdown();
+
+}
+
+
+/* ========================================
+   날짜
+======================================== */
+
+function formatDate(date) {
+
+    const y =
+        date.getFullYear();
+
+    const m =
+        String(
+            date.getMonth() + 1
+        ).padStart(2, "0");
+
+    const d =
+        String(
+            date.getDate()
+        ).padStart(2, "0");
+
+    return `${y}${m}${d}`;
+
+}
+
+
+function parseDate(str) {
+
+    const y =
+        Number(
+            str.substring(0, 4)
+        );
+
+    const m =
+        Number(
+            str.substring(4, 6)
+        ) - 1;
+
+    const d =
+        Number(
+            str.substring(6, 8)
+        );
+
+    return new Date(
+        y,
+        m,
+        d
+    );
+
+}
+
+
+function formatKoreanDate(date) {
+
+    const days = [
+        "일",
+        "월",
+        "화",
+        "수",
+        "목",
+        "금",
+        "토"
+    ];
+
+
+    return `${
+        date.getMonth() + 1
+    }월 ${
+        date.getDate()
+    }일 (${
+        days[date.getDay()]
+    })`;
+
+}
+
+
+function addDays(
+    date,
+    amount
+) {
+
+    const result =
+        new Date(date);
+
+    result.setDate(
+        result.getDate() + amount
+    );
+
+    return result;
+
+}
+
+
+/* ========================================
+   오늘
+======================================== */
+
+function updateToday() {
+
+    const today =
+        new Date();
+
+
+    document.getElementById(
+        "todayText"
+    ).textContent =
+        `${
+            today.getFullYear()
+        }년 ${
+            today.getMonth() + 1
+        }월 ${
+            today.getDate()
+        }일`;
+
+}
+
+
+/* ========================================
+   조회 범위
+======================================== */
+
+function getRangeDates() {
+
+    const today =
+        new Date();
+
+
+    let start;
+    let end;
+
+
+    if (
+        currentRange ===
+        "today"
+    ) {
+
+        start = today;
+        end = today;
+
+    }
+
+    else if (
+        currentRange ===
+        "week"
+    ) {
+
+        start = today;
+        end =
+            addDays(
+                today,
+                6
+            );
+
+    }
+
+    else if (
+        currentRange ===
+        "month"
+    ) {
+
+        start =
+            new Date(
+                today.getFullYear(),
+                today.getMonth(),
+                1
+            );
+
+
+        end =
+            new Date(
+                today.getFullYear(),
+                today.getMonth() + 1,
+                0
+            );
+
+    }
+
+    else {
+
+        start =
+            customDate ||
+            today;
+
+        end =
+            customDate ||
+            today;
+
+    }
+
+
+    return {
+        start,
+        end
+    };
+
+}
+
+
+/* ========================================
+   API
+======================================== */
+
+function makeScheduleURL(
+    start,
+    end
+) {
+
+    const params =
+        new URLSearchParams({
+
+            Type: "xml",
+
+            pIndex: "1",
+
+            pSize: "100",
+
+            ATPT_OFCDC_SC_CODE:
+                OFFICE_CODE,
+
+            SD_SCHUL_CODE:
+                SCHOOL_CODE,
+
+            AA_FROM_YMD:
+                formatDate(start),
+
+            AA_TO_YMD:
+                formatDate(end)
+
+        });
+
+
+    return `${
+        SCHOOL_SCHEDULE_API
+    }?${params.toString()}`;
+
+}
+
+
+function makeMealURL(
+    start,
+    end
+) {
+
+    const params =
+        new URLSearchParams({
+
+            Type: "xml",
+
+            pIndex: "1",
+
+            pSize: "100",
+
+            ATPT_OFCDC_SC_CODE:
+                OFFICE_CODE,
+
+            SD_SCHUL_CODE:
+                SCHOOL_CODE,
+
+            MLSV_FROM_YMD:
+                formatDate(start),
+
+            MLSV_TO_YMD:
+                formatDate(end)
+
+        });
+
+
+    return `${
+        MEAL_API
+    }?${params.toString()}`;
+
+}
+
+
+/* ========================================
+   XML 파싱
+======================================== */
+
+function xmlToRows(xmlText) {
+
+    const parser =
+        new DOMParser();
+
+
+    const xml =
+        parser.parseFromString(
+            xmlText,
+            "application/xml"
+        );
+
+
+    if (
+        xml.querySelector(
+            "parsererror"
+        )
+    ) {
+
+        throw new Error(
+            "XML 파싱에 실패했습니다."
+        );
+
+    }
+
+
+    const rows = [];
+
+
+    xml.querySelectorAll(
+        "row"
+    ).forEach(row =&gt; {
+
+        const obj = {};
+
+
+        Array.from(
+            row.children
+        ).forEach(child =&gt; {
+
+            obj[child.tagName] =
+                child.textContent.trim();
+
+        });
+
+
+        rows.push(obj);
+
+    });
+
+
+    return rows;
+
+}
+
+
+/* ========================================
+   API 요청
+======================================== */
+
+async function fetchXML(url) {
+
+    const response =
+        await fetch(
+            url,
+            {
+                method: "GET",
+                cache: "no-store"
+            }
+        );
+
+
+    if (!response.ok) {
+
+        throw new Error(
+            `API 요청 실패 (${
+                response.status
+            })`
+        );
+
+    }
+
+
+    return await response.text();
+
+}
+
+
+/* ========================================
+   데이터 불러오기
+======================================== */
+
+async function loadData() {
+
+    const {
+        start,
+        end
+    } = getRangeDates();
+
+
+    showLoading(
+        `${
+            formatKoreanDate(start)
+        } ~ ${
+            formatKoreanDate(end)
+        } 정보를 불러오는 중...`
+    );
+
+
+    try {
+
+        const scheduleURL =
+            makeScheduleURL(
+                start,
+                end
+            );
+
+
+        const mealURL =
+            makeMealURL(
+                start,
+                end
+            );
+
+
+        const [
+            scheduleXML,
+            mealXML
+        ] =
+            await Promise.all([
+
+                fetchXML(
+                    scheduleURL
+                ),
+
+                fetchXML(
+                    mealURL
+                )
+
+            ]);
+
+
+        scheduleData =
+            xmlToRows(
+                scheduleXML
+            );
+
+
+        mealData =
+            xmlToRows(
+                mealXML
+            );
+
+
+        hideLoading();
+
+
+        render();
+
+        updateExamCountdown();
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        hideLoading();
+
+        renderError(error);
+
+    }
+
+}
+
+
+/* ========================================
+   필드
+======================================== */
+
+function getScheduleDate(item) {
+
+    return (
+        item.AA_YMD ||
+        item.EVENT_YMD ||
+        item.YMD ||
+        item.SCHUL_YMD ||
+        ""
+    );
+
+}
+
+
+function getScheduleName(item) {
+
+    return (
+        item.EVENT_NM ||
+        item.EVENT_NM_NM ||
+        item.SCHUL_EVENT_NM ||
+        "학교 일정"
+    );
+
+}
+
+
+function getMealDate(item) {
+
+    return (
+        item.MLSV_YMD ||
+        item.YMD ||
+        ""
+    );
+
+}
+
+
+function getMealMenu(item) {
+
+    let menu =
+        item.DDISH_NM ||
+        item.MENU_NM ||
+        item.DDISH_NM_NM ||
+        "";
+
+
+    menu =
+        menu
+            .replace(
+                /&lt;br\s*\/?&gt;/gi,
+                "\n"
+            )
+            .replace(
+                /&amp;amp;/g,
+                "&amp;"
+            )
+            .replace(
+                /&amp;lt;/g,
+                "&lt;"
+            )
+            .replace(
+                /&amp;gt;/g,
+                "&gt;"
+            );
+
+
+    return menu
+        .split("\n")
+        .map(
+            x =&gt; x.trim()
+        )
+        .filter(Boolean);
+
+}
+
+
+/* ========================================
+   날짜 데이터 생성
+======================================== */
+
+function createDayData(date) {
+
+    const dateKey =
+        formatDate(date);
+
+
+    return {
+
+        date:
+            new Date(date),
+
+        dateKey,
+
+        schedules:
+            scheduleData.filter(
+                item =&gt;
+                    getScheduleDate(item)
+                    === dateKey
+            ),
+
+        meals:
+            mealData.filter(
+                item =&gt;
+                    getMealDate(item)
+                    === dateKey
+            ),
+
+        mySchedules:
+            userSchedules.filter(
+                item =&gt;
+                    item.date === dateKey
+            )
+
+    };
+
+}
+
+
+/* ========================================
+   날짜 목록
+======================================== */
+
+function getDays() {
+
+    const {
+        start,
+        end
+    } = getRangeDates();
+
+
+    const days = [];
+
+
+    let cursor =
+        new Date(start);
+
+
+    while(cursor &lt;= end) {
+
+        days.push(
+            createDayData(
+                cursor
+            )
+        );
+
+
+        cursor =
+            addDays(
+                cursor,
+                1
+            );
+
+    }
+
+
+    return days;
+
+}
+
+
+/* ========================================
+   날짜 카드 HTML
+======================================== */
+
+function getDayCard(
+    day,
+    compact = false
+) {
+
+    const todayKey =
+        formatDate(
+            new Date()
+        );
+
+
+    const isToday =
+        day.dateKey === todayKey;
+
+
+    const weekend =
+        day.date.getDay() === 0 ||
+        day.date.getDay() === 6;
+
+
+    const scheduleHTML =
+
+        day.schedules.length ||
+
+        day.mySchedules.length
+
+        ? `
+
+            ${
+                day.schedules.map(
+                    item =&gt; `
+
+                    &lt;div class="
+                        flex
+                        gap-2
+                        items-start
+                        mb-3
+                    "&gt;
+
+                        &lt;div class="
+                            mt-1.5
+                            w-2
+                            h-2
+                            rounded-full
+                            bg-purple-500
+                            shrink-0
+                        "&gt;&lt;/div&gt;
+
+                        &lt;div class="text-sm"&gt;
+
+                            &lt;div class="font-semibold text-slate-700"&gt;
+                                ${
+                                    escapeHTML(
+                                        getScheduleName(
+                                            item
+                                        )
+                                    )
+                                }
+                            &lt;/div&gt;
+
+                        &lt;/div&gt;
+
+                    &lt;/div&gt;
+
+                `
+                ).join("")
+            }
+
+
+            ${
+                day.mySchedules.map(
+                    item =&gt; `
+
+                    &lt;div class="my-schedule mb-2"&gt;
+
+                        &lt;div class="
+                            flex
+                            justify-between
+                            gap-2
+                            items-start
+                        "&gt;
+
+                            &lt;div&gt;
+
+                                &lt;div class="
+                                    text-[10px]
+                                    font-bold
+                                    text-emerald-600
+                                    mb-1
+                                "&gt;
+                                    내 일정
+                                &lt;/div&gt;
+
+                                &lt;div class="font-semibold"&gt;
+                                    ${
+                                        escapeHTML(
+                                            item.text
+                                        )
+                                    }
+                                &lt;/div&gt;
+
+                            &lt;/div&gt;
+
+
+                            &lt;button
+                                onclick="deleteUserSchedule(${
+                                    item.id
+                                })"
+                                class="
+                                    text-slate-400
+                                    hover:text-red-500
+                                "
+                            &gt;
+
+                                &lt;i
+                                    data-lucide="trash-2"
+                                    class="w-4 h-4"
+                                &gt;&lt;/i&gt;
+
+                            &lt;/button&gt;
+
+                        &lt;/div&gt;
+
+                    &lt;/div&gt;
+
+                `
+                ).join("")
+            }
+
+        `
+
+        : `
+
+            &lt;div class="
+                text-xs
+                text-slate-400
+            "&gt;
+                등록된 일정이 없습니다.
+            &lt;/div&gt;
+
+        `;
+
+
+    const mealHTML =
+
+        day.meals.length
+
+        ? day.meals.map(
+            item =&gt; {
+
+                const menu =
+                    getMealMenu(
+                        item
+                    );
+
+
+                return `
+
+                    ${
+                        item.MMEAL_SC_NM
+                        ? `
+                            &lt;div class="
+                                text-xs
+                                font-bold
+                                text-orange-600
+                                mb-2
+                            "&gt;
+                                ${
+                                    escapeHTML(
+                                        item.MMEAL_SC_NM
+                                    )
+                                }
+                            &lt;/div&gt;
+                        `
+                        : ""
+                    }
+
+
+                    &lt;div class="space-y-1.5"&gt;
+
+                        ${
+                            menu.map(
+                                food =&gt; `
+
+                                &lt;div class="menu-item"&gt;
+
+                                    ${
+                                        escapeHTML(
+                                            food
+                                        )
+                                    }
+
+                                &lt;/div&gt;
+
+                            `
+                            ).join("")
+                        }
+
+                    &lt;/div&gt;
+
+                `;
+
+            }
+        ).join("")
+
+        : `
+
+            &lt;div class="
+                text-xs
+                text-slate-400
+            "&gt;
+                등록된 급식이 없습니다.
+            &lt;/div&gt;
+
+        `;
+
+
+    if(compact) {
+
+        return `
+
+            &lt;div class="
+                month-day
+                ${
+                    isToday
+                    ? "today"
+                    : ""
+                }
+                ${
+                    weekend
+                    ? "weekend"
+                    : ""
+                }
+            "&gt;
+
+                &lt;div class="month-day-header"&gt;
+
+                    &lt;div class="
+                        flex
+                        items-center
+                        justify-between
+                    "&gt;
+
+                        &lt;div class="
+                            font-black
+                            text-sm
+                        "&gt;
+                            ${
+                                day.date.getDate()
+                            }일
+                        &lt;/div&gt;
+
+
+                        ${
+                            isToday
+                            ? `
+                                &lt;span class="
+                                    text-[9px]
+                                    bg-blue-600
+                                    text-white
+                                    px-2
+                                    py-1
+                                    rounded-full
+                                    font-bold
+                                "&gt;
+                                    TODAY
+                                &lt;/span&gt;
+                            `
+                            : ""
+                        }
+
+                    &lt;/div&gt;
+
+                    &lt;div class="
+                        text-[10px]
+                        text-slate-400
+                        mt-1
+                    "&gt;
+                        ${
+                            formatKoreanDate(
+                                day.date
+                            )
+                        }
+                    &lt;/div&gt;
+
+                &lt;/div&gt;
+
+
+                &lt;div&gt;
+
+                    &lt;div class="
+                        text-[11px]
+                        font-bold
+                        text-purple-600
+                        mb-2
+                    "&gt;
+                        일정
+                    &lt;/div&gt;
+
+                    ${
+                        scheduleHTML
+                    }
+
+                &lt;/div&gt;
+
+
+                &lt;div class="mt-5 pt-4 border-t border-slate-200"&gt;
+
+                    &lt;div class="
+                        text-[11px]
+                        font-bold
+                        text-orange-600
+                        mb-2
+                    "&gt;
+                        급식
+                    &lt;/div&gt;
+
+                    ${
+                        mealHTML
+                    }
+
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+        `;
+
+    }
+
+
+    return `
+
+        &lt;article class="
+            week-day-card
+        "&gt;
+
+
+            &lt;div class="
+                px-5
+                py-4
+                border-b
+                border-slate-200
+                ${
+                    isToday
+                    ? "today-header"
+                    : ""
+                }
+            "&gt;
+
+                &lt;div class="
+                    flex
+                    items-center
+                    justify-between
+                "&gt;
+
+                    &lt;div&gt;
+
+                        &lt;div class="
+                            text-lg
+                            font-black
+                        "&gt;
+                            ${
+                                formatKoreanDate(
+                                    day.date
+                                )
+                            }
+                        &lt;/div&gt;
+
+
+                        &lt;div class="
+                            text-xs
+                            ${
+                                isToday
+                                ? "text-blue-100"
+                                : "text-slate-400"
+                            }
+                            mt-1
+                        "&gt;
+                            ${
+                                day.dateKey
+                            }
+                        &lt;/div&gt;
+
+                    &lt;/div&gt;
+
+
+                    ${
+                        isToday
+                        ? `
+                            &lt;span class="
+                                text-[10px]
+                                bg-white/20
+                                px-2
+                                py-1
+                                rounded-full
+                                font-bold
+                            "&gt;
+                                TODAY
+                            &lt;/span&gt;
+                        `
+                        : ""
+                    }
+
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+
+            &lt;div class="p-5"&gt;
+
+
+                &lt;!-- 일정 --&gt;
+
+                &lt;div class="mb-6"&gt;
+
+                    &lt;div class="
+                        flex
+                        items-center
+                        gap-2
+                        mb-3
+                    "&gt;
+
+                        &lt;div class="
+                            w-8
+                            h-8
+                            rounded-lg
+                            bg-purple-50
+                            flex
+                            items-center
+                            justify-center
+                        "&gt;
+
+                            &lt;i
+                                data-lucide="calendar-days"
+                                class="
+                                    w-4
+                                    h-4
+                                    text-purple-600
+                                "
+                            &gt;&lt;/i&gt;
+
+                        &lt;/div&gt;
+
+
+                        &lt;div class="font-bold"&gt;
+                            일정
+                        &lt;/div&gt;
+
+                    &lt;/div&gt;
+
+
+                    ${
+                        scheduleHTML
+                    }
+
+                &lt;/div&gt;
+
+
+                &lt;!-- 급식 --&gt;
+
+                &lt;div class="
+                    pt-5
+                    border-t
+                    border-slate-200
+                "&gt;
+
+                    &lt;div class="
+                        flex
+                        items-center
+                        gap-2
+                        mb-3
+                    "&gt;
+
+                        &lt;div class="
+                            w-8
+                            h-8
+                            rounded-lg
+                            bg-orange-50
+                            flex
+                            items-center
+                            justify-center
+                        "&gt;
+
+                            &lt;i
+                                data-lucide="utensils"
+                                class="
+                                    w-4
+                                    h-4
+                                    text-orange-600
+                                "
+                            &gt;&lt;/i&gt;
+
+                        &lt;/div&gt;
+
+
+                        &lt;div class="font-bold"&gt;
+                            급식
+                        &lt;/div&gt;
+
+                    &lt;/div&gt;
+
+
+                    ${
+                        mealHTML
+                    }
+
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+        &lt;/article&gt;
+
+    `;
+
+}
+
+
+/* ========================================
+   일주일 화면
+======================================== */
+
+function renderWeek(days) {
+
+    return `
+
+        &lt;div class="mb-3"&gt;
+
+            &lt;div class="
+                flex
+                items-center
+                justify-between
+                mb-3
+            "&gt;
+
+                &lt;div&gt;
+
+                    &lt;h2 class="
+                        text-xl
+                        font-black
+                    "&gt;
+                        이번 주 일정 · 급식
+                    &lt;/h2&gt;
+
+                    &lt;p class="
+                        text-xs
+                        text-slate-400
+                        mt-1
+                    "&gt;
+                        좌우로 밀어서 날짜를 확인하세요.
+                    &lt;/p&gt;
+
+                &lt;/div&gt;
+
+
+                &lt;div class="
+                    hidden
+                    md:flex
+                    items-center
+                    gap-1
+                    text-xs
+                    text-slate-400
+                "&gt;
+
+                    &lt;i
+                        data-lucide="arrow-left-right"
+                        class="w-4 h-4"
+                    &gt;&lt;/i&gt;
+
+                    좌우 스크롤
+
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+
+            &lt;div class="horizontal-scroll"&gt;
+
+                ${
+                    days.map(
+                        day =&gt;
+                            getDayCard(
+                                day
+                            )
+                    ).join("")
+                }
+
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+
+    `;
+
+}
+
+
+/* ========================================
+   월간 화면
+   → 7일씩 한 주 그룹
+======================================== */
+
+function renderMonth(days) {
+
+    const weeks = [];
+
+
+    for(
+        let i = 0;
+        i &lt; days.length;
+        i += 7
+    ) {
+
+        weeks.push(
+            days.slice(
+                i,
+                i + 7
+            )
+        );
+
+    }
+
+
+    return `
+
+        &lt;div&gt;
+
+            &lt;div class="
+                flex
+                items-center
+                justify-between
+                mb-3
+            "&gt;
+
+                &lt;div&gt;
+
+                    &lt;h2 class="
+                        text-xl
+                        font-black
+                    "&gt;
+                        이번 달 일정 · 급식
+                    &lt;/h2&gt;
+
+
+                    &lt;p class="
+                        text-xs
+                        text-slate-400
+                        mt-1
+                    "&gt;
+                        한 주 단위로 좌우 이동할 수 있습니다.
+                    &lt;/p&gt;
+
+                &lt;/div&gt;
+
+
+                &lt;div class="
+                    hidden
+                    md:flex
+                    items-center
+                    gap-1
+                    text-xs
+                    text-slate-400
+                "&gt;
+
+                    &lt;i
+                        data-lucide="arrow-left-right"
+                        class="w-4 h-4"
+                    &gt;&lt;/i&gt;
+
+                    주간 스크롤
+
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+
+            &lt;div class="horizontal-scroll"&gt;
+
+                ${
+                    weeks.map(
+                        (week, index) =&gt; `
+
+                        &lt;div class="week-group"&gt;
+
+                            &lt;div class="week-group-header"&gt;
+
+                                &lt;div&gt;
+
+                                    &lt;div class="
+                                        text-xs
+                                        text-blue-600
+                                        font-bold
+                                    "&gt;
+                                        ${
+                                            index + 1
+                                        }주차
+                                    &lt;/div&gt;
+
+
+                                    &lt;div class="
+                                        font-black
+                                        text-lg
+                                        mt-1
+                                    "&gt;
+
+                                        ${
+                                            formatKoreanDate(
+                                                week[0].date
+                                            )
+                                        }
+
+                                        ~
+
+                                        ${
+                                            formatKoreanDate(
+                                                week[
+                                                    week.length - 1
+                                                ].date
+                                            )
+                                        }
+
+                                    &lt;/div&gt;
+
+                                &lt;/div&gt;
+
+
+                                &lt;div class="
+                                    text-xs
+                                    text-slate-400
+                                "&gt;
+                                    ${
+                                        week.length
+                                    }일
+                                &lt;/div&gt;
+
+                            &lt;/div&gt;
+
+
+                            &lt;div class="week-days-grid"&gt;
+
+                                ${
+                                    week.map(
+                                        day =&gt;
+                                            getDayCard(
+                                                day,
+                                                true
+                                            )
+                                    ).join("")
+                                }
+
+                            &lt;/div&gt;
+
+                        &lt;/div&gt;
+
+                    `
+                    ).join("")
+                }
+
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+
+    `;
+
+}
+
+
+/* ========================================
+   오늘 / 원하는 날
+======================================== */
+
+function renderSingle(days) {
+
+    return `
+
+        &lt;div&gt;
+
+            &lt;div class="
+                flex
+                items-center
+                justify-between
+                mb-4
+            "&gt;
+
+                &lt;h2 class="
+                    text-xl
+                    font-black
+                "&gt;
+                    ${
+                        currentRange === "today"
+                        ? "오늘의 일정 · 급식"
+                        : "선택한 날짜"
+                    }
+                &lt;/h2&gt;
+
+            &lt;/div&gt;
+
+
+            ${
+                days
+                    .map(
+                        day =&gt;
+                            getDayCard(
+                                day
+                            )
+                    )
+                    .join("")
+            }
+
+        &lt;/div&gt;
+
+    `;
+
+}
+
+
+/* ========================================
+   전체 렌더링
+======================================== */
+
+function render() {
+
+    const content =
+        document.getElementById(
+            "content"
+        );
+
+
+    const days =
+        getDays();
+
+
+    if(!days.length) {
+
+        content.innerHTML = `
+
+            &lt;div class="
+                glass
+                rounded-3xl
+                p-10
+                text-center
+            "&gt;
+
+                표시할 정보가 없습니다.
+
+            &lt;/div&gt;
+
+        `;
+
+        return;
+
+    }
+
+
+    if(
+        currentRange ===
+        "week"
+    ) {
+
+        content.innerHTML =
+            renderWeek(
+                days
+            );
+
+    }
+
+    else if(
+        currentRange ===
+        "month"
+    ) {
+
+        content.innerHTML =
+            renderMonth(
+                days
+            );
+
+    }
+
+    else {
+
+        content.innerHTML =
+            renderSingle(
+                days
+            );
+
+    }
+
+
+    lucide.createIcons();
+
+}
+
+
+/* ========================================
+   시험 D-Day
+======================================== */
+
+function updateExamCountdown() {
+
+    const keywords = [
+
+        "중간고사",
+        "기말고사",
+        "중간 평가",
+        "기말 평가",
+        "1차 지필",
+        "2차 지필",
+        "지필평가",
+        "중간시험",
+        "기말시험"
+
+    ];
+
+
+    const neisExams =
+        scheduleData
+
+            .map(
+                item =&gt; ({
+
+                    name:
+                        getScheduleName(
+                            item
+                        ),
+
+                    date:
+                        getScheduleDate(
+                            item
+                        )
+
+                })
+            )
+
+            .filter(
+                item =&gt;
+                    item.date &amp;&amp;
+                    keywords.some(
+                        keyword =&gt;
+                            item.name.includes(
+                                keyword
+                            )
+                    )
+            )
+
+            .map(
+                item =&gt; ({
+
+                    ...item,
+
+                    dateObj:
+                        parseDate(
+                            item.date
+                        )
+
+                })
+            );
+
+
+    const myExams =
+        userSchedules
+
+            .filter(
+                item =&gt;
+                    keywords.some(
+                        keyword =&gt;
+                            item.text.includes(
+                                keyword
+                            )
+                    )
+            )
+
+            .map(
+                item =&gt; ({
+
+                    name:
+                        item.text,
+
+                    date:
+                        item.date,
+
+                    dateObj:
+                        parseDate(
+                            item.date
+                        )
+
+                })
+            );
+
+
+    const exams = [
+
+        ...neisExams,
+
+        ...myExams
+
+    ];
+
+
+    const today =
+        new Date();
+
+
+    today.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    const upcoming =
+        exams
+
+            .filter(
+                item =&gt;
+                    item.dateObj &gt;= today
+            )
+
+            .sort(
+                (a,b) =&gt;
+                    a.dateObj -
+                    b.dateObj
+            );
+
+
+    if(
+        !upcoming.length
+    ) {
+
+        document.getElementById(
+            "nextExamName"
+        ).textContent =
+            "예정된 시험 없음";
+
+
+        document.getElementById(
+            "nextExamDday"
+        ).textContent =
+            "-";
+
+
+        document.getElementById(
+            "nextExamDate"
+        ).textContent =
+            "시험 일정이 없습니다.";
+
+
+        document.getElementById(
+            "examDescription"
+        ).textContent =
+            "NEIS 일정 또는 직접 추가한 일정에서 시험 일정을 확인합니다.";
+
+        return;
+
+    }
+
+
+    const exam =
+        upcoming[0];
+
+
+    const diff =
+        Math.ceil(
+            (
+                exam.dateObj -
+                today
+            ) / 86400000
+        );
+
+
+    document.getElementById(
+        "nextExamName"
+    ).textContent =
+        exam.name;
+
+
+    document.getElementById(
+        "nextExamDday"
+    ).textContent =
+
+        diff === 0
+
+        ? "D-DAY"
+
+        : `D-${diff}`;
+
+
+    document.getElementById(
+        "nextExamDate"
+    ).textContent =
+        `${
+            exam.dateObj.getFullYear()
+        }년 ${
+            exam.dateObj.getMonth() + 1
+        }월 ${
+            exam.dateObj.getDate()
+        }일`;
+
+
+    document.getElementById(
+        "examDescription"
+    ).textContent =
+
+        diff === 0
+
+        ? "오늘 시험입니다."
+
+        : `시험까지 ${diff}일 남았습니다.`;
+
+}
+
+
+/* ========================================
+   로딩
+======================================== */
+
+function showLoading(
+    message
+) {
+
+    const box =
+        document.getElementById(
+            "statusBox"
+        );
+
+
+    box.classList.remove(
+        "hidden"
+    );
+
+
+    document.getElementById(
+        "statusText"
+    ).textContent =
+        message;
+
+}
+
+
+function hideLoading() {
+
+    document
+        .getElementById(
+            "statusBox"
+        )
+        .classList.add(
+            "hidden"
+        );
+
+}
+
+
+/* ========================================
+   오류
+======================================== */
+
+function renderError(
+    error
+) {
+
+    document.getElementById(
+        "content"
+    ).innerHTML = `
+
+        &lt;div class="
+            glass
+            rounded-3xl
+            p-10
+            text-center
+        "&gt;
+
+            &lt;div class="
+                w-14
+                h-14
+                rounded-2xl
+                bg-red-50
+                flex
+                items-center
+                justify-center
+                mx-auto
+                mb-4
+            "&gt;
+
+                &lt;i
+                    data-lucide="wifi-off"
+                    class="text-red-500"
+                &gt;&lt;/i&gt;
+
+            &lt;/div&gt;
+
+
+            &lt;h2 class="
+                font-black
+                text-xl
+                mb-2
+            "&gt;
+                데이터를 불러오지 못했습니다.
+            &lt;/h2&gt;
+
+
+            &lt;p class="
+                text-sm
+                text-slate-500
+                max-w-lg
+                mx-auto
+                leading-6
+            "&gt;
+                NEIS API에 연결할 수 없거나
+                API 응답 형식이 예상과 다릅니다.
+            &lt;/p&gt;
+
+
+            &lt;div class="
+                mt-4
+                text-xs
+                text-slate-400
+                break-all
+            "&gt;
+                ${
+                    escapeHTML(
+                        error.message
+                    )
+                }
+            &lt;/div&gt;
+
+
+            &lt;button
+                onclick="loadData()"
+                class="
+                    mt-6
+                    px-5
+                    py-3
+                    rounded-xl
+                    bg-blue-600
+                    text-white
+                    font-bold
+                "
+            &gt;
+                다시 불러오기
+            &lt;/button&gt;
+
+        &lt;/div&gt;
+
+    `;
+
+
+    lucide.createIcons();
+
+}
+
+
+/* ========================================
+   HTML Escape
+======================================== */
+
+function escapeHTML(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+
+        .replace(
+            /&amp;/g,
+            "&amp;amp;"
+        )
+
+        .replace(
+            /&lt;/g,
+            "&amp;lt;"
+        )
+
+        .replace(
+            /&gt;/g,
+            "&amp;gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&amp;quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&amp;#039;"
+        );
+
+}
+
+
+/* ========================================
+   조회 버튼
+======================================== */
+
+document
+    .querySelectorAll(
+        ".range-btn"
+    )
+    .forEach(
+        button =&gt; {
+
+            button.addEventListener(
+                "click",
+                () =&gt; {
+
+
+                    document
+                        .querySelectorAll(
+                            ".range-btn"
+                        )
+                        .forEach(
+                            btn =&gt; {
+
+                                btn.classList.remove(
+                                    "active"
+                                );
+
+                                btn.classList.remove(
+                                    "bg-blue-600"
+                                );
+
+                                btn.classList.remove(
+                                    "text-white"
+                                );
+
+                                btn.classList.add(
+                                    "bg-slate-100"
+                                );
+
+                                btn.classList.add(
+                                    "text-slate-600"
+                                );
+
+                            }
+                        );
+
+
+                    button.classList.add(
+                        "active"
+                    );
+
+                    button.classList.remove(
+                        "bg-slate-100"
+                    );
+
+                    button.classList.remove(
+                        "text-slate-600"
+                    );
+
+                    button.classList.add(
+                        "bg-blue-600"
+                    );
+
+                    button.classList.add(
+                        "text-white"
+                    );
+
+
+                    currentRange =
+                        button.dataset.range;
+
+
+                    const customArea =
+                        document.getElementById(
+                            "customDateArea"
+                        );
+
+
+                    if(
+                        currentRange ===
+                        "custom"
+                    ) {
+
+                        customArea.classList.remove(
+                            "hidden"
+                        );
+
+                    }
+
+                    else {
+
+                        customArea.classList.add(
+                            "hidden"
+                        );
+
+                        loadData();
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+/* ========================================
+   원하는 날짜
+======================================== */
+
+document
+    .getElementById(
+        "customSearchBtn"
+    )
+    .addEventListener(
+        "click",
+        () =&gt; {
+
+            const value =
+                document.getElementById(
+                    "customDate"
+                ).value;
+
+
+            if(!value) {
+
+                alert(
+                    "날짜를 선택해주세요."
+                );
+
+                return;
+
+            }
+
+
+            const [
+                year,
+                month,
+                day
+            ] =
+                value
+                    .split("-")
+                    .map(Number);
+
+
+            customDate =
+                new Date(
+                    year,
+                    month - 1,
+                    day
+                );
+
+
+            loadData();
+
+        }
+    );
+
+
+/* ========================================
+   학생 일정
+======================================== */
+
+document
+    .getElementById(
+        "addScheduleBtn"
+    )
+    .addEventListener(
+        "click",
+        addUserSchedule
+    );
+
+
+document
+    .getElementById(
+        "userScheduleText"
+    )
+    .addEventListener(
+        "keydown",
+        event =&gt; {
+
+            if(
+                event.key ===
+                "Enter"
+            ) {
+
+                addUserSchedule();
+
+            }
+
+        }
+    );
+
+
+/* ========================================
+   기본 날짜
+======================================== */
+
+function setDefaultDate() {
+
+    const today =
+        new Date();
+
+
+    const value =
+        `${today.getFullYear()}-${
+            String(
+                today.getMonth() + 1
+            ).padStart(
+                2,
+                "0"
+            )
+        }-${
+            String(
+                today.getDate()
+            ).padStart(
+                2,
+                "0"
+            )
+        }`;
+
+
+    document.getElementById(
+        "userScheduleDate"
+    ).value =
+        value;
+
+
+    document.getElementById(
+        "customDate"
+    ).value =
+        value;
+
+}
+
+
+/* ========================================
+   시작
+======================================== */
+
+updateToday();
+
+setDefaultDate();
+
+lucide.createIcons();
+
+loadData();
+
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+```
+</code></pre></div></details><details class="toggle" dir="auto" id="3d684122-f55a-80d0-bcca-f53f51f73fde" open=""><summary></summary><div class="indented"></div></details><figure class="image" data-notion-image="image%201.png" dir="ltr" id="3d684122-f55a-80ba-b41a-ec28d943eb52"><a href="../assets/image-1.webp" rel="noopener noreferrer" target="_blank"><img loading="lazy" src="../assets/image-1.webp" style="width:665.984375px"/></a></figure></div></details><details class="toggle" dir="auto" id="3d684122-f55a-807c-83a2-e44dc97c386b" open=""><summary>6. 상호 피드백</summary><div class="indented"><h3 class="" dir="auto" id="3eb84122-f55a-8029-99d6-e6b98869830c">상호 피드백</h3><p class="" dir="auto" id="3eb84122-f55a-8031-bcc8-f5218183bf50">앱을 직접 사용해보면서 기능이 많아질수록 원하는 정보를 찾기 어려울 수 있다는 점을 알게 되었다. 그래서 학사 일정, 급식, 개인 일정 등을 구분하고 자주 사용하는 정보는 첫 화면에서 바로 확인할 수 있도록 구성하는 것이 좋겠다고 생각했다.</p><p class="" dir="auto" id="3eb84122-f55a-80b9-a440-fdbc90c03d64">또한 날짜를 선택하거나 일정을 확인하는 과정이 복잡하지 않은지 직접 확인하면서 기능뿐만 아니라 사용하기 편한지도 중요하다는 것을 느꼈다.</p><p class="" dir="auto" id="3eb84122-f55a-80bf-8ea8-cbee3bae7179">
+</p></div></details><p class="" dir="auto" id="3d684122-f55a-8094-bd28-ce52ff6c0983">
+</p><details class="toggle" dir="auto" id="3d684122-f55a-8036-8b1f-ce68624662f7" open=""><summary>활동한 내용을 가지고 느낀 점 및 소감</summary><div class="indented"><p class="" dir="auto" id="3d684122-f55a-802e-81e0-e79d4676db27">이번 활동을 하면서 평소에 학교생활을 하며 자주 사용하는 급식이나 학교 일정을 직접 앱으로 만들어보니 생각보다 고려해야 할 부분이 많다는 것을 느꼈다. 처음에는 필요한 기능을 정하고 화면을 구성하는 것이 어렵지 않을 것이라고 생각했는데, 실제로 어떤 정보를 보여줄지, 학생들이 어떻게 사용하면 편할지 생각하다 보니 생각보다 많은 고민이 필요했다. </p><p class="" dir="auto" id="3d684122-f55a-805c-8add-fd2cd3217c36">특히 급식 정보를 가져오기 위해 NEIS API를 찾아보고 직접 연결해보면서 인터넷에 있는 정보를 그냥 가져와서 보여주는 것이 아니라 데이터를 받아서 필요한 정보만 정리하고 화면에 표시하는 과정이 필요하다는 것을 알게 되었다. XML 데이터를 직접 파싱하는 과정도 처음에는 이해하기 어려웠지만, AI를 통해 구현해보면서 웹앱이 어떻게 데이터를 활용하는지 이해할 수 있었다.</p><p class="" dir="auto" id="3d684122-f55a-808f-bf69-db28bf23ad29">또한 기능을 추가하면서 무조건 많은 기능을 넣는 것보다 학생인 내가 실제로 사용했을 때 편리할지를 생각하는 것이 중요하다고 느꼈다. 예를 들어 시험 D-Day나 개인 일정 추가 같은 기능은 단순해 보이지만 실제 학생 입장에서는 시험이나 수행평가를 잊지 않고 관리하는 데 도움이 될 것 같았다. 주간·월간 일정을 가로로 넘겨서 볼 수 있도록 구성한 것도 학생들이 휴대폰으로 사용할 때 더 편할 것 같아서 추가하게 되었다.</p><p class="" dir="auto" id="3d684122-f55a-8011-9493-c2b1511b0f4d">이번 활동을 하면서 가장 크게 느낀 점은 평소에 당연하게 사용하던 앱 하나를 만드는 데에도 많은 고민과 과정이 필요하다는 것이었다. 직접 아이디어를 내고 필요한 기능을 정한 뒤 실제로 작동하도록 만들어보니 단순히 코딩하는 것보다 사용자의 입장에서 생각하는 과정이 중요하다는 것을 알게 되었다.</p><p class="" dir="auto" id="3d684122-f55a-80e7-b415-d591615ba0a9">처음 생각했던 것보다 직접 만들어보는 과정이 재미있었고, 내가 생각한 아이디어가 실제 화면으로 구현되는 것도 신기했다. 이번 경험을 통해 앞으로 앱이나 웹사이트를 만들 때도 단순히 기능을 구현하는 것에만 집중하지 않고 실제로 사용하는 사람에게 어떤 점이 편리할지 생각하면서 개발해보고 싶다.</p></div></details><p class="" dir="auto" id="3eb84122-f55a-80a5-a009-c5efd70726d0">
+</p></div></article></main>
+<footer class="footer"><div class="wrap">IN·HAYEON — Digital Portfolio</div></footer>
+<div aria-modal="true" class="lightbox" id="lightbox" role="dialog"><button aria-label="닫기" id="lbClose">×</button><img alt="확대 이미지" id="lbImg"/></div>
+<script src="../assets/site.js"></script></body></html>
